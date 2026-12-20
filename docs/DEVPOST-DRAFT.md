@@ -15,7 +15,7 @@ scope?), dev status (PRs merged? builds green?), incidents, and docs (release
 notes? runbook current?). The answer lives in four systems; nobody assembles
 it, and shipping on gut feel is how bad releases happen.
 
-ReleaseReady is a Rovo agent built on Forge. Ask "Is v2.4 ready to ship?" and
+ReleaseReady is a Rovo agent built on Forge. Ask "Is project REL, version v2.4.0 ready to ship?" and
 it runs a deterministic gate check — scope, open blockers, completion ratio,
 ownership/overdue hygiene, dev status, open incidents, docs freshness — and
 returns SHIP / SHIP WITH RISKS / DO NOT SHIP with a 0–100 score and an
@@ -70,12 +70,12 @@ separately and claimed only with their filed artifacts.
 
 1. Install via the installation link above on a Jira + Confluence Cloud site
    with Rovo enabled (org admin may be required for installation).
-2. Create or pick a Jira project; set a fixVersion (e.g. `v2.4`) on a few
+2. Create or pick a Jira project; set a fixVersion (e.g. `v2.4.0`) on a few
    issues — ideally one open Highest-priority issue and the rest Done — and
-   a Confluence page mentioning `v2.4`.
-3. Open Rovo chat, choose **ReleaseReady**, ask: "Is v2.4 ready to ship?"
+   a Confluence page mentioning `v2.4.0`.
+3. Open Rovo chat, choose **ReleaseReady**, ask: "Is project REL, version v2.4.0 ready to ship?"
    (give your project key and version when asked).
-4. Ask: "What would it take to ship v2.4 if the blockers and docs gates
+4. Ask: "What would it take to ship project REL, version v2.4.0 if the blockers and docs gates
    were fixed?" — projected verdict, nothing changed.
 5. Then ask: "Draft the release notes" and "Create the fix checklist";
    ReleaseReady first shows a preview and writes nothing until you

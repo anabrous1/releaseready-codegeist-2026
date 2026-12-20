@@ -1,5 +1,11 @@
 # Demo video script — ReleaseReady (target 4:15, hard limit <5:00)
 
+> **SUPERSEDED 20 Des 2026:** shot list + narasi final yang berlaku adalah
+> `docs/CAPTURE-SUBMIT-PACKAGE-20261220.md` §2 (seed REL nyata: REL-1 v2.4.0
+> DO NOT SHIP, REL-2 v2.3.1, space ReleaseRea). Naskah PHX/v2.4 di bawah
+> adalah draf pra-seed; jangan direkam apa adanya.
+
+
 Rules constraints baked in: public YouTube video, **less than 5 minutes**
 (judges need not watch beyond five), must show the project **functioning**
 (real installed app on the dev site — no mockups, no fake UI), English,

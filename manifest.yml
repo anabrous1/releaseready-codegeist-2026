@@ -32,10 +32,10 @@ modules:
         handlers enforce this in code — no confirmation, zero writes.
         If the project key or version is missing, ask for it.
       conversationStarters:
-        - Is v2.4 ready to ship?
-        - What is blocking the release?
-        - What would it take to ship v2.4?
-        - Draft the release notes for v2.4
+        - Is project REL, version v2.4.0 ready to ship?
+        - What is blocking project REL, version v2.4.0?
+        - What would it take to ship project REL, version v2.4.0?
+        - Draft the release notes for project REL, version v2.4.0
       actions:
         - get-release-scope
         - evaluate-release
@@ -62,12 +62,12 @@ modules:
           title: Project key
           type: string
           required: true
-          description: Jira project key, for example PHX
+          description: Jira project key, for example REL
         versionName:
           title: Version name
           type: string
           required: true
-          description: Jira fixVersion name, for example v2.4
+          description: Jira fixVersion name, for example v2.4.0
     - key: evaluate-release
       name: Evaluate release readiness
       function: fn-evaluateRelease
@@ -81,12 +81,12 @@ modules:
           title: Project key
           type: string
           required: true
-          description: Jira project key, for example PHX
+          description: Jira project key, for example REL
         versionName:
           title: Version name
           type: string
           required: true
-          description: Jira fixVersion name, for example v2.4
+          description: Jira fixVersion name, for example v2.4.0
         staleDocDays:
           title: Docs stale after days
           type: number
@@ -111,12 +111,12 @@ modules:
           title: Project key
           type: string
           required: true
-          description: Jira project key, for example PHX
+          description: Jira project key, for example REL
         versionName:
           title: Version name
           type: string
           required: true
-          description: Jira fixVersion name, for example v2.4
+          description: Jira fixVersion name, for example v2.4.0
         assumeFixed:
           title: Gates assumed fixed
           type: string
@@ -143,7 +143,7 @@ modules:
           title: Version name
           type: string
           required: true
-          description: Version name to search for, for example v2.4
+          description: Version name to search for, for example v2.4.0
     - key: draft-release-notes
       name: Draft release notes
       function: fn-draftReleaseNotes
@@ -157,12 +157,12 @@ modules:
           title: Project key
           type: string
           required: true
-          description: Jira project key, for example PHX
+          description: Jira project key, for example REL
         versionName:
           title: Version name
           type: string
           required: true
-          description: Jira fixVersion name, for example v2.4
+          description: Jira fixVersion name, for example v2.4.0
         spaceKey:
           title: Confluence space key
           type: string
@@ -185,12 +185,12 @@ modules:
           title: Project key
           type: string
           required: true
-          description: Jira project key, for example PHX
+          description: Jira project key, for example REL
         versionName:
           title: Version name
           type: string
           required: true
-          description: Jira fixVersion name, for example v2.4
+          description: Jira fixVersion name, for example v2.4.0
         confirmed:
           title: Human confirmed the write
           type: boolean

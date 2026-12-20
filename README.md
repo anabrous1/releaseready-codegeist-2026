@@ -4,8 +4,7 @@
 not an LLM guess — with explicit unknowns and the smallest sufficient
 path to readiness.**
 
-**One question, one verdict:** ask the ReleaseReady Rovo agent *"Is v2.4 ready
-to ship?"* and it runs a deterministic gate check across Jira (scope,
+**One question, one verdict:** ask the ReleaseReady Rovo agent *"Is project REL, version v2.4.0 ready to ship?"* and it runs a deterministic gate check across Jira (scope,
 blockers, completion, ownership), dev status (unmerged PRs, failing builds),
 open incidents, and Confluence docs freshness — then returns
 **SHIP / SHIP WITH RISKS / DO NOT SHIP** with an evidence table, a
@@ -62,7 +61,7 @@ docs/STATE.md           Lane state, deadline, blockers, next steps
 
 ```mermaid
 flowchart LR
-  U[Release lead] -->|Is v2.4 ready to ship?| A[rovo:agent ReleaseReady]
+  U[Release lead] -->|Is project REL, version v2.4.0 ready to ship?| A[rovo:agent ReleaseReady]
   O[Other agents] -->|MCP tools, read-only| M[rovo:mcp]
   A --> H[Forge action handlers src/index.js]
   M --> H

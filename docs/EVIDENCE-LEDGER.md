@@ -3,8 +3,8 @@
 One command: `npm run verify` (tests → validate → rehearse → evidence → this ledger). Clean rerun on same tree must reproduce identical frozen + head hashes.
 
 - Tests: pass 39, fail 0
-- Frozen content hash: `9679d5ac4d7942cf33fde16dfca483df6be32428134d631db448e935ef365351`
-- Ledger head hash: `267f601b5c9f902b608da997cde06aeb56400158994cf8c878403c15e5bd6613`
+- Frozen content hash: `15d47b4f5328e794fca44d1c9d87436be1441c44aee3bd2778ff1790ba536368`
+- Ledger head hash: `c65e536990260d5f700b9e65601c81ffc279116ee58bc1d9c109895697d43e9f`
 - Live site: https://releaseready.atlassian.net/ (provisioned free, no card; Forge deploy+install proven GHA run 50569869616)
 
 | # | Claim | Status | Evidence | Hash |
@@ -14,11 +14,11 @@ One command: `npm run verify` (tests → validate → rehearse → evidence → 
 | C3 | Simulator minimum-path + fastest-path ladder | proven-offline | src/core/gates.js | `02a04a1f30a99917…` |
 | C4 | Write contract: no confirmation = zero writes, idempotent | proven-offline | src/core/writeContract.js | `27b2bf700c163580…` |
 | C5 | Raw Jira/Confluence shape adapters | proven-offline | src/core/adapters.js | `b4dcbe8dd0910e95…` |
-| C6 | Forge deploy+install on releaseready.atlassian.net (GHA run 50569869616, v2.1.0, Jira+Confluence) | proven-live | manifest.yml, docs/CAPTURE-SUBMIT-PACKAGE-20261220.md | `122ccdc3bcb017ed…` |
-| C7 | Rovo agent round-trip on live site | live-pending | manifest.yml | `070a94af27f69dc1…` |
-| C8 | rovo:mcp tool invocation live | live-pending | manifest.yml | `906b5a3259067b72…` |
-| C9 | Confluence/Jira write-back execution live | live-pending | src/index.js | `bfcf53ee475fb2e9…` |
-| C10 | Demo video <5:00 real app, one continuous run | live-pending | docs/DEMO-VIDEO-SCRIPT.md | `267f601b5c9f902b…` |
+| C6 | Forge deploy+install on releaseready.atlassian.net (GHA run 50569869616, v2.1.0, Jira+Confluence) | proven-live | manifest.yml, docs/CAPTURE-SUBMIT-PACKAGE-20261220.md | `db8f61450538a755…` |
+| C7 | Rovo agent round-trip on live site | live-pending | manifest.yml | `2eab62c622f5cd9a…` |
+| C8 | rovo:mcp tool invocation live | live-pending | manifest.yml | `dc0137e092779bcc…` |
+| C9 | Confluence/Jira write-back execution live | live-pending | src/index.js | `9280ef3ce2644b61…` |
+| C10 | Demo video <5:00 real app, one continuous run | live-pending | docs/DEMO-VIDEO-SCRIPT.md | `c65e536990260d5f…` |
 
 Live-pending claims are NOT proven until deploy/video evidence replaces them; status flips only with a new hash-chained entry, never by editing history.
 

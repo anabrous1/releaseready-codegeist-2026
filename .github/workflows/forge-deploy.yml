@@ -5,14 +5,40 @@ name: Forge deploy ReleaseReady
 # variables > Actions. The token never enters chat, the repo, or unmasked logs
 # (GitHub masks secret values). Forge CLI reads both env vars natively, so no
 # `forge login` is needed in CI (Atlassian continuous-delivery tutorial).
+#
+# Rovo route (20 Dec 2026): the Cloud developer site does NOT include Rovo
+# (Atlassian staff, developer community). The documented free route is a
+# Forge demo site: `forge site provision` (enterprise Jira/Confluence/JSM
+# + Rovo, 90 days, one per developer) then `forge install --demo-site`.
+# Docs: developer.atlassian.com/platform/forge/provision-a-demo-development-site
+# Distribution sharing + installation link remain developer-console UI
+# steps after a production deploy (distribute-your-apps doc); no CLI verb.
 
 on:
   workflow_dispatch:
     inputs:
       site:
-        description: "Atlassian site (host only)"
+        description: "Atlassian site (host only, target=site)"
         required: true
         default: "releaseready.atlassian.net"
+      environment:
+        description: "Forge environment"
+        type: choice
+        options: [development, production]
+        default: development
+      target:
+        description: "Install target: named site or Forge demo site (Rovo)"
+        type: choice
+        options: [site, demo-site]
+        default: site
+      provision_demo:
+        description: "Run forge site provision first (returns existing demo site if any)"
+        type: boolean
+        default: false
+      seed_demo:
+        description: "Seed REL-1/REL-2 + ReleaseRea space on the demo site via REST"
+        type: boolean
+        default: false
       do_install:
         description: "Install/upgrade on Jira + Confluence after deploy"
         type: boolean
@@ -24,6 +50,7 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
       FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
@@ -54,12 +81,30 @@ jobs:
         run: |
           forge settings set usage-analytics false
           forge whoami
+          forge --version
+
+      - name: Provision / reveal Forge demo site (Rovo Enterprise, 90 days)
+        if: ${{ inputs.provision_demo || inputs.target == 'demo-site' }}
+        run: |
+          set +e
+          OUT="$(timeout 900 forge site provision 2>&1)"
+          CODE=$?
+          echo "$OUT"
+          echo "provision exit=$CODE"
+          HOST="$(printf '%s' "$OUT" | grep -Eo '[a-z0-9][a-z0-9-]*\.atlassian\.net' | head -1)"
+          if [ -n "$HOST" ]; then
+            echo "DEMO_HOST=$HOST" >> "$GITHUB_ENV"
+            echo "demo site host: $HOST"
+          else
+            echo "::warning::no demo host parsed from provision output (pool full or still provisioning; retry later per docs)"
+          fi
+          # Provisioning continues in background per docs; a non-zero exit
+          # here must not hide the deploy result, so do not fail the job.
+          exit 0
 
       - name: Register app if manifest still has placeholder id
         run: |
           if grep -q "REPLACE-WITH-REAL-APP-ID" manifest.yml; then
-            # Account has no Developer Space yet (run 50569371452): create one
-            # non-interactively (Forge CLI >=16.1), capture its id, register into it.
             SPACE_OUT="$(forge developer-spaces create ReleaseReady --json --non-interactive 2>&1)" || true
             echo "$SPACE_OUT"
             SPACE_ID="$(printf '%s' "$SPACE_OUT" | grep -Eo '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}' | head -1 || true)"
@@ -90,17 +135,37 @@ jobs:
       - name: Lint
         run: forge lint --non-interactive
 
-      - name: Deploy (development environment)
-        run: forge deploy --non-interactive
+      - name: Deploy (${{ inputs.environment }} environment)
+        run: forge deploy --environment "${{ inputs.environment }}" --non-interactive
 
-      - name: Install / upgrade on Jira + Confluence
-        if: ${{ inputs.do_install }}
+      - name: Install / upgrade on named site (Jira + Confluence)
+        if: ${{ inputs.do_install && inputs.target == 'site' }}
         run: |
           for product in Jira Confluence; do
-            echo "=== $product ==="
-            forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --environment development --non-interactive \
-              || forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --upgrade --environment development --non-interactive
+            echo "=== $product @ ${{ inputs.site }} (${{ inputs.environment }}) ==="
+            forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --environment "${{ inputs.environment }}" --non-interactive \
+              || forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --upgrade --environment "${{ inputs.environment }}" --non-interactive
           done
+
+      - name: Install / upgrade on demo site (Jira + Confluence)
+        if: ${{ inputs.do_install && inputs.target == 'demo-site' }}
+        run: |
+          for product in Jira Confluence; do
+            echo "=== $product @ demo-site (${{ inputs.environment }}) ==="
+            forge install --demo-site --product "$product" --confirm-scopes --environment "${{ inputs.environment }}" --non-interactive \
+              || forge install --demo-site --product "$product" --confirm-scopes --upgrade --environment "${{ inputs.environment }}" --non-interactive \
+              || forge install --demo-site --confirm-scopes --environment "${{ inputs.environment }}" --non-interactive \
+              || forge install --demo-site --confirm-scopes --upgrade --environment "${{ inputs.environment }}" --non-interactive
+          done
+
+      - name: Seed demo data (REL-1 v2.4.0 blocker, REL-2 v2.3.1 Done, ReleaseRea)
+        if: ${{ inputs.seed_demo }}
+        run: |
+          if [ -z "$DEMO_HOST" ]; then
+            echo "::error::seed requested but DEMO_HOST unknown (provision output had no host)"
+            exit 1
+          fi
+          SEED_SITE="$DEMO_HOST" node tools/seed-demo.mjs
 
       - name: Proof - installation list
         if: ${{ inputs.do_install }}
