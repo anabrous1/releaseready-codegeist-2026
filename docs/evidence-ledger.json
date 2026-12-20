@@ -1,0 +1,124 @@
+{
+  "generatedBy": "npm run verify",
+  "site": "https://releaseready.atlassian.net/",
+  "tests": {
+    "pass": 39,
+    "fail": 0
+  },
+  "frozenContentHash": "d09040afb00e9dbf969e553b0ebc515fd634383b83ab29254717d1b914b6c168",
+  "headHash": "03867731b17ce300ca3c051537e6580f00ce3a3593667f330f12ec6c571db2a8",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "7-gate deterministic verdict + receipt",
+      "status": "proven-offline",
+      "evidence": [
+        "src/core/gates.js",
+        "test/gates.test.js"
+      ],
+      "evidenceHash": "ee29991cc08bc61a873c521d9873357bdac32ecd80ad185ca6b0feff68ade643",
+      "prevHash": "GENESIS",
+      "hash": "76bcf16cf01c7e7f40198cd9f7543d34e9c735288ef46e8d77af1c7f365a99c3"
+    },
+    {
+      "id": "C2",
+      "text": "UNKNOWN/truncated-read fail-closed, never silent SHIP",
+      "status": "proven-offline",
+      "evidence": [
+        "src/core/gates.js",
+        "src/core/adapters.js"
+      ],
+      "evidenceHash": "93a0bb47d06ed4b153d265e7a709a9431d448151b0fcde173de75e9c187e6aa8",
+      "prevHash": "76bcf16cf01c7e7f40198cd9f7543d34e9c735288ef46e8d77af1c7f365a99c3",
+      "hash": "efd6be9b7f70a612dd33d6b19281edf5846f0d509d4c30395e3a76db06a5e78c"
+    },
+    {
+      "id": "C3",
+      "text": "Simulator minimum-path + fastest-path ladder",
+      "status": "proven-offline",
+      "evidence": [
+        "src/core/gates.js"
+      ],
+      "evidenceHash": "bd39dcb4a7925300cec97adf238bb242c32c3db26f67f7b28c48ce78280bede0",
+      "prevHash": "efd6be9b7f70a612dd33d6b19281edf5846f0d509d4c30395e3a76db06a5e78c",
+      "hash": "02a04a1f30a999173e911d4c1a7af34424b729a7287024fe81bd309c48cecc53"
+    },
+    {
+      "id": "C4",
+      "text": "Write contract: no confirmation = zero writes, idempotent",
+      "status": "proven-offline",
+      "evidence": [
+        "src/core/writeContract.js"
+      ],
+      "evidenceHash": "1ae19fe0ef099211c7941c73570bc36dc9411489f04bd8b4c869f829ea492b87",
+      "prevHash": "02a04a1f30a999173e911d4c1a7af34424b729a7287024fe81bd309c48cecc53",
+      "hash": "27b2bf700c1635803c00ec8b1fb921bc9484a7d195898720a8bc7860e46e29c7"
+    },
+    {
+      "id": "C5",
+      "text": "Raw Jira/Confluence shape adapters",
+      "status": "proven-offline",
+      "evidence": [
+        "src/core/adapters.js"
+      ],
+      "evidenceHash": "c9628d60f1646ce1f5dbc3b0ac85a80a3aadc221b16a9944b02db210e0cda812",
+      "prevHash": "27b2bf700c1635803c00ec8b1fb921bc9484a7d195898720a8bc7860e46e29c7",
+      "hash": "b4dcbe8dd0910e95544c5abaeb8d2c265b7343c44a56f2c62d561cd7e530a5a2"
+    },
+    {
+      "id": "C6",
+      "text": "Forge deploy+install on releaseready.atlassian.net",
+      "status": "live-pending",
+      "evidence": [
+        "manifest.yml"
+      ],
+      "evidenceHash": "a3fbbea7cf943fbfeaf6ff8475835f74d0a204ce3edc44dcc637ee879733ac1b",
+      "prevHash": "b4dcbe8dd0910e95544c5abaeb8d2c265b7343c44a56f2c62d561cd7e530a5a2",
+      "hash": "83c478dcaa50418933f229c5632e7d13c0f0345c4740ac8bab70fcc291daae45"
+    },
+    {
+      "id": "C7",
+      "text": "Rovo agent round-trip on live site",
+      "status": "live-pending",
+      "evidence": [
+        "manifest.yml"
+      ],
+      "evidenceHash": "a3fbbea7cf943fbfeaf6ff8475835f74d0a204ce3edc44dcc637ee879733ac1b",
+      "prevHash": "83c478dcaa50418933f229c5632e7d13c0f0345c4740ac8bab70fcc291daae45",
+      "hash": "f0ccd5f8649f0282f0a754f62e0daff8a596e1c1325962fa904d550d6eca45fc"
+    },
+    {
+      "id": "C8",
+      "text": "rovo:mcp tool invocation live",
+      "status": "live-pending",
+      "evidence": [
+        "manifest.yml"
+      ],
+      "evidenceHash": "a3fbbea7cf943fbfeaf6ff8475835f74d0a204ce3edc44dcc637ee879733ac1b",
+      "prevHash": "f0ccd5f8649f0282f0a754f62e0daff8a596e1c1325962fa904d550d6eca45fc",
+      "hash": "26efeb6df531f55d85259f72fc9be9f1a1fcccc5af414bf86248d6baca20f243"
+    },
+    {
+      "id": "C9",
+      "text": "Confluence/Jira write-back execution live",
+      "status": "live-pending",
+      "evidence": [
+        "src/index.js"
+      ],
+      "evidenceHash": "482ee4c4df29b0c3324c37dcefda79a683085678db5c3210caf74bf9ed3f4cd1",
+      "prevHash": "26efeb6df531f55d85259f72fc9be9f1a1fcccc5af414bf86248d6baca20f243",
+      "hash": "f474551708b3d6b63081984285d28b8fdf37ec24e5ada0869ca1e297a74989ea"
+    },
+    {
+      "id": "C10",
+      "text": "Demo video <5:00 real app, one continuous run",
+      "status": "live-pending",
+      "evidence": [
+        "docs/DEMO-VIDEO-SCRIPT.md"
+      ],
+      "evidenceHash": "c58772f14c03dcacd6a2cf2ed41326aaf604677a0a7ead509d5e11a3783b15e4",
+      "prevHash": "f474551708b3d6b63081984285d28b8fdf37ec24e5ada0869ca1e297a74989ea",
+      "hash": "03867731b17ce300ca3c051537e6580f00ce3a3593667f330f12ec6c571db2a8"
+    }
+  ]
+}

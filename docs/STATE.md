@@ -1,0 +1,50 @@
+# Codegeist 2026 — lane state (updated 2026-12-20; registrasi Devpost berhasil, menunggu token untuk provision)
+
+- 20 Dec SHOOT 950+ pass (v0.6.0): panel jujur di bawah 950 (bukti hidup
+  nol = plafon); first-screen card (badge/veto/UNKNOWN/score-bukan-
+  probabilitas), write contract di kode (tanpa confirmed=true = nol
+  write + preview, idempotent plan teruji), evidence bundle satu
+  perintah `npm run evidence` (ledger verifikasi + 3 kasus), diagram
+  arsitektur + ledger di README/Devpost; 37/37 tests; prompt today.ai
+  siap-tempel docs/TODAYAI-PROMPT-950.md (belum dijalankan, jalur
+  browser induk). Laporan §v3 docs/UPGRADE-20261220-SHOOT.md.
+- 20 Dec SHOOT 1000++ pass (v0.5.0): decision brief + scenario ladder +
+  evidence-source direct links + data-integrity audit + truncated-read
+  provisional/UNKNOWN + raw REST-shape adapters pipeline-tested +
+  SIMULATION-labelled counterfactual + notes highlights; 32/32 tests;
+  sample card docs/DECISION-CARD-SAMPLE.md; laporan §v2 di
+  docs/UPGRADE-20261220-SHOOT.md. Token tetap gerbang tunggal.
+- 20 Dec SHOOT++ pass: decision card (score bar + points lost) + UNKNOWN
+  semantics + minimum path + evidence receipt + per-team thresholds,
+  22/22 tests, 6 actions (4 GET incl. simulate-release di MCP + 2 CREATE);
+  laporan docs/UPGRADE-20261220-SHOOT.md. Pass pagi: simulator + fix-plan
+  + data-coverage (17/17 saat itu),
+  paket provision persis docs/PROVISION-PACKAGE-20261220.md. Dev site
+  belum ter-provision — gerbang tunggal: Atlassian API token via vault.
+- 19 Dec pass: code hardened (pagination, payload shapes, dev PR+build,
+  idempotent writes), 13/13 tests, tools/validate+rehearse, seed/pitch/
+  deploy-checklist docs. Full report: docs/KESIAPAN-20261219.md.
+  Still blocked on Atlassian account/Rovo/deploy/install link/video/submit.
+
+- Concept: **ReleaseReady** (Apps for Software Teams; bonuses Best Agents
+  Rovo + Best Atlassian MCP). Chosen from prior build plan
+  `~/workspace/bounties/codegeist/BUILD-PLAN.md`, scope trimmed to a
+  7-day-achievable MVP (5 actions; dashboard/Teamwork Graph = stretch only).
+- Deadline: **Wed 23 Dec 2026, 03:00 WIB** (Tue 22 Dec 12:00 pm PT).
+  From 15 Dec 14:35 WIB: **7 days 12 h 25 m** left. Internal submit target:
+  **22 Dec 2026, 20:00 WIB** (7 h buffer).
+- Prize pool $120,000 cash (Rp2.208.000.000 @ Rp18.400/$): category
+  1st $15,000 (Rp276.000.000) / 2nd $8,000 (Rp147.200.000) /
+  3rd $5,000 (Rp92.000.000); bonus $1,500 (Rp27.600.000) ×6 per theme.
+  Max one Grand + one Bonus per submission ($16,500 = Rp303.600.000).
+- Done locally (this scaffold): gate engine + release-notes core, offline
+  tests, Forge handlers, manifest example, README, demo script (no live
+  appearance), Devpost draft.
+- NOT done / blocked on entrant accounts: Atlassian account + dev site +
+  Rovo trial, Forge deploy/install, installation link, seed data, live
+  end-to-end test, demo recording/upload, Devpost registration/submission.
+  Nothing was registered, paid, or submitted in this pass.
+- Key risks: Rovo needs a paid-plan/trial site; dev-status API shape varies
+  by connected dev tool (gate degrades gracefully); judges install the app
+  themselves — installation link + setup instructions must work on a fresh
+  site; video must show the real app functioning (<5:00, public YouTube).

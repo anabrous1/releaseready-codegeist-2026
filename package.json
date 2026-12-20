@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@forge/api": "^8.0.0"
+  },
+  "description": "ReleaseReady \u2014 Forge + Rovo release-confidence agent for Atlassian Codegeist 2026",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "releaseready-codegeist-2026",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/gates.test.js",
+    "validate": "node tools/validate.mjs",
+    "rehearse": "node tools/rehearse.mjs",
+    "evidence": "node tools/evidence-bundle.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "type": "module",
+  "version": "0.7.0"
+}

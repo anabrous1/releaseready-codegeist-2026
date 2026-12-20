@@ -1,0 +1,97 @@
+name: Forge deploy ReleaseReady
+
+# Token route: GitHub Actions secrets only.
+# Anatha adds FORGE_EMAIL + FORGE_API_TOKEN in repo Settings > Secrets and
+# variables > Actions. The token never enters chat, the repo, or unmasked logs
+# (GitHub masks secret values). Forge CLI reads both env vars natively, so no
+# `forge login` is needed in CI (Atlassian continuous-delivery tutorial).
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Atlassian site (host only)"
+        required: true
+        default: "releaseready.atlassian.net"
+      do_install:
+        description: "Install/upgrade on Jira + Confluence after deploy"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write # commit the real app.id back into manifest.yml after register
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Guard - secrets present (boolean only, values never printed)
+        run: |
+          if [ -z "$FORGE_EMAIL" ] || [ -z "$FORGE_API_TOKEN" ]; then
+            echo "::error::FORGE_EMAIL / FORGE_API_TOKEN secret missing. Add both in Settings > Secrets and variables > Actions, then re-run."
+            exit 1
+          fi
+          echo "secrets present: yes"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install deps + verify locally first
+        run: |
+          npm install --no-audit --no-fund
+          npm run verify
+
+      - name: Install Forge CLI (pinned major 16)
+        run: npm install -g @forge/cli@16
+
+      - name: Forge settings + whoami (proves token/account before any write)
+        run: |
+          forge settings set usage-analytics false
+          forge whoami
+
+      - name: Register app if manifest still has placeholder id
+        run: |
+          if grep -q "REPLACE-WITH-REAL-APP-ID" manifest.yml; then
+            forge register ReleaseReady --accept-terms --non-interactive
+            grep -q "REPLACE-WITH-REAL-APP-ID" manifest.yml && { echo "::error::register did not write a real app.id"; exit 1; }
+            echo "registered, manifest app.id updated"
+          else
+            echo "manifest already has a real app.id, skipping register"
+          fi
+
+      - name: Commit manifest app.id back to repo
+        run: |
+          if ! git diff --quiet manifest.yml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add manifest.yml
+            git commit -m "forge register: real app.id in manifest"
+            git push
+          else
+            echo "manifest unchanged"
+          fi
+
+      - name: Lint
+        run: forge lint --non-interactive
+
+      - name: Deploy (development environment)
+        run: forge deploy --non-interactive
+
+      - name: Install / upgrade on Jira + Confluence
+        if: ${{ inputs.do_install }}
+        run: |
+          for product in Jira Confluence; do
+            echo "=== $product ==="
+            forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --non-interactive \
+              || forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --upgrade --non-interactive
+          done
+
+      - name: Proof - installation list
+        if: ${{ inputs.do_install }}
+        run: forge install list --non-interactive || forge install list

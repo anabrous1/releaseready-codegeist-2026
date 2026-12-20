@@ -1,0 +1,220 @@
+# ReleaseReady — Forge manifest (EXAMPLE / scaffold)
+# Before deploy: run `forge create` (or `forge register`) on the entrant's
+# Atlassian account so app.id below is replaced with the real app ID,
+# then `forge lint` + `forge deploy` + `forge install` on a dev site
+# where Rovo is enabled. Syntax follows Atlassian's rovo:agent / action /
+# rovo:mcp manifest reference (checked 2026-12-15).
+modules:
+  rovo:agent:
+    - key: release-ready-agent
+      name: ReleaseReady
+      description: Answers "is this version safe to ship?" with a computed, evidence-backed gate verdict.
+      prompt: |
+        You are ReleaseReady, a release-confidence teammate for software teams.
+        When asked whether a release is ready to ship, call evaluate-release
+        with the project key and version name, then present the verdict and
+        its evidence table exactly as returned. Never invent gate results:
+        the verdict is computed by deterministic rules, you only narrate it.
+        For "what would it take to ship", call simulate-release with the
+        gate ids the user wants assumed fixed (blockers, completion,
+        hygiene, dev, incidents, docs) and present the projected verdict
+        as a simulation, never as the current state.
+        Present the decision brief first (decision, why, next action),
+        then the score bar, points-lost table, scenario ladder, minimum
+        path, evidence-source links, data coverage, data-integrity
+        audit, and evidence receipt exactly as returned. UNKNOWN means
+        missing evidence, never a pass — say so plainly. A SIMULATION
+        result is hypothetical: never present it as the current state.
+        Analysis (GET actions) is free. Writing (draft-release-notes,
+        create-gate-checklist) happens only when the user explicitly asks:
+        first call WITHOUT confirmed to get the preview, show it, and only
+        after an explicit human yes call again with confirmed=true. The
+        handlers enforce this in code — no confirmation, zero writes.
+        If the project key or version is missing, ask for it.
+      conversationStarters:
+        - Is v2.4 ready to ship?
+        - What is blocking the release?
+        - What would it take to ship v2.4?
+        - Draft the release notes for v2.4
+      actions:
+        - get-release-scope
+        - evaluate-release
+        - simulate-release
+        - search-release-docs
+        - draft-release-notes
+        - create-gate-checklist
+  rovo:mcp:
+    - key: release-ready-mcp
+      name: ReleaseReady MCP
+      tools:
+        - get-release-scope
+        - evaluate-release
+        - simulate-release
+        - search-release-docs
+  action:
+    - key: get-release-scope
+      name: Get release scope
+      function: fn-getReleaseScope
+      actionVerb: GET
+      description: Lists issues in a Jira fixVersion, grouped by status category.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PHX
+        versionName:
+          title: Version name
+          type: string
+          required: true
+          description: Jira fixVersion name, for example v2.4
+    - key: evaluate-release
+      name: Evaluate release readiness
+      function: fn-evaluateReleaseAction
+      actionVerb: GET
+      description: >
+        Runs the deterministic release-gate check (blockers, completion,
+        ownership, dev status, incidents, docs freshness) and returns a
+        SHIP / SHIP WITH RISKS / DO NOT SHIP verdict with evidence.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PHX
+        versionName:
+          title: Version name
+          type: string
+          required: true
+          description: Jira fixVersion name, for example v2.4
+        staleDocDays:
+          title: Docs stale after days
+          type: number
+          required: false
+          description: Optional per-team threshold, 1-90 days (default 14)
+        maxUnfinishedPercent:
+          title: Max unfinished percent
+          type: number
+          required: false
+          description: Optional per-team threshold, 0-100 (default 20)
+    - key: simulate-release
+      name: Simulate fixing release gates
+      function: fn-simulateReleaseAction
+      actionVerb: GET
+      description: >
+        Counterfactual: re-scores the same live release facts with named
+        gates assumed fixed (blockers, completion, hygiene, dev,
+        incidents, docs) and returns the projected verdict and score.
+        Read-only; nothing is changed in Jira or Confluence.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PHX
+        versionName:
+          title: Version name
+          type: string
+          required: true
+          description: Jira fixVersion name, for example v2.4
+        assumeFixed:
+          title: Gates assumed fixed
+          type: string
+          required: false
+          description: Comma-separated gate ids, for example "blockers,docs"
+        staleDocDays:
+          title: Docs stale after days
+          type: number
+          required: false
+          description: Optional per-team threshold, 1-90 days (default 14)
+        maxUnfinishedPercent:
+          title: Max unfinished percent
+          type: number
+          required: false
+          description: Optional per-team threshold, 0-100 (default 20)
+    - key: search-release-docs
+      name: Search release docs
+      function: fn-searchReleaseDocs
+      actionVerb: GET
+      description: Finds Confluence release notes / runbook pages for a version and reports how fresh they are.
+      inputs:
+        versionName:
+          title: Version name
+          type: string
+          required: true
+          description: Version name to search for, for example v2.4
+    - key: draft-release-notes
+      name: Draft release notes
+      function: fn-draftReleaseNotes
+      actionVerb: CREATE
+      description: >
+        Builds release notes from completed issues (open issues listed as
+        known limitations). With a spaceKey, creates a Confluence draft page;
+        without one, returns the draft text.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PHX
+        versionName:
+          title: Version name
+          type: string
+          required: true
+          description: Jira fixVersion name, for example v2.4
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: false
+          description: Optional space where the draft page is created
+        confirmed:
+          title: Human confirmed the write
+          type: boolean
+          required: false
+          description: Set true ONLY after the human explicitly says yes; without it the action returns a preview and writes nothing
+    - key: create-gate-checklist
+      name: Create gate fix checklist
+      function: fn-createGateChecklist
+      actionVerb: CREATE
+      description: Creates one Jira Task per failed/warned release gate, labelled releaseready.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PHX
+        versionName:
+          title: Version name
+          type: string
+          required: true
+          description: Jira fixVersion name, for example v2.4
+        confirmed:
+          title: Human confirmed the write
+          type: boolean
+          required: false
+          description: Set true ONLY after the human explicitly says yes; without it the action returns a preview and writes nothing
+  function:
+    - key: fn-getReleaseScope
+      handler: index.getReleaseScope
+    - key: fn-evaluateReleaseAction
+      handler: index.evaluateReleaseAction
+    - key: fn-simulateReleaseAction
+      handler: index.simulateReleaseAction
+    - key: fn-searchReleaseDocs
+      handler: index.searchReleaseDocs
+    - key: fn-draftReleaseNotes
+      handler: index.draftReleaseNotes
+    - key: fn-createGateChecklist
+      handler: index.createGateChecklist
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.summary
+    - write:confluence-content
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-REAL-APP-ID

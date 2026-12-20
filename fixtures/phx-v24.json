@@ -1,0 +1,176 @@
+{
+  "after": {
+    "docs": [
+      {
+        "title": "v2.4 runbook",
+        "updatedDaysAgo": 0
+      }
+    ],
+    "incidents": [],
+    "issues": [
+      {
+        "assignee": "ana",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 2,
+          "prsOpen": 0
+        },
+        "dueDate": null,
+        "key": "PHX-101",
+        "labels": [],
+        "priority": "High",
+        "statusCategory": "done",
+        "summary": "Faster search results",
+        "type": "Story"
+      },
+      {
+        "assignee": "ben",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 1,
+          "prsOpen": 0
+        },
+        "dueDate": null,
+        "key": "PHX-118",
+        "labels": [],
+        "priority": "High",
+        "statusCategory": "done",
+        "summary": "Fix login loop on Safari",
+        "type": "Bug"
+      },
+      {
+        "assignee": "ana",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 1,
+          "prsOpen": 0
+        },
+        "dueDate": null,
+        "key": "PHX-121",
+        "labels": [],
+        "priority": "Medium",
+        "statusCategory": "done",
+        "summary": "Export release report as CSV",
+        "type": "Story"
+      },
+      {
+        "assignee": "citra",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 1,
+          "prsOpen": 0
+        },
+        "dueDate": null,
+        "key": "PHX-125",
+        "labels": [],
+        "priority": "Medium",
+        "statusCategory": "done",
+        "summary": "Upgrade billing SDK",
+        "type": "Task"
+      },
+      {
+        "assignee": "ana",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 1,
+          "prsOpen": 0
+        },
+        "dueDate": "2026-12-19",
+        "key": "PHX-132",
+        "labels": [],
+        "priority": "Highest",
+        "statusCategory": "done",
+        "summary": "Payment webhook retries duplicate charges",
+        "type": "Bug"
+      }
+    ],
+    "release": "v2.4",
+    "today": "2026-12-20"
+  },
+  "before": {
+    "docs": [],
+    "incidents": [],
+    "issues": [
+      {
+        "assignee": "ana",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 2,
+          "prsOpen": 0
+        },
+        "dueDate": null,
+        "key": "PHX-101",
+        "labels": [],
+        "priority": "High",
+        "statusCategory": "done",
+        "summary": "Faster search results",
+        "type": "Story"
+      },
+      {
+        "assignee": "ben",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 1,
+          "prsOpen": 0
+        },
+        "dueDate": null,
+        "key": "PHX-118",
+        "labels": [],
+        "priority": "High",
+        "statusCategory": "done",
+        "summary": "Fix login loop on Safari",
+        "type": "Bug"
+      },
+      {
+        "assignee": "ana",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 1,
+          "prsOpen": 0
+        },
+        "dueDate": null,
+        "key": "PHX-121",
+        "labels": [],
+        "priority": "Medium",
+        "statusCategory": "done",
+        "summary": "Export release report as CSV",
+        "type": "Story"
+      },
+      {
+        "assignee": "citra",
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 1,
+          "prsOpen": 0
+        },
+        "dueDate": null,
+        "key": "PHX-125",
+        "labels": [],
+        "priority": "Medium",
+        "statusCategory": "done",
+        "summary": "Upgrade billing SDK",
+        "type": "Task"
+      },
+      {
+        "assignee": null,
+        "dev": {
+          "buildsFailed": 0,
+          "prsMerged": 0,
+          "prsOpen": 1
+        },
+        "dueDate": "2026-12-19",
+        "key": "PHX-132",
+        "labels": [
+          "blocked"
+        ],
+        "priority": "Highest",
+        "statusCategory": "indeterminate",
+        "summary": "Payment webhook retries duplicate charges",
+        "type": "Bug"
+      }
+    ],
+    "release": "v2.4",
+    "today": "2026-12-20"
+  },
+  "comment": "Offline rehearsal fixture mirroring docs/SEED-DATA.md Track A (Bitbucket linked). Live-achievable: before has NO runbook page (a fresh site cannot fake a 31-day-stale page); the draft-notes action creates the fresh page that turns the docs gate green. 'before' = DO NOT SHIP, 'after' = SHIP 100. Without Bitbucket dev data the live 'after' is SHIP WITH RISKS 95 \u2014 see SEED-DATA Track B narration."
+}
