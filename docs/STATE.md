@@ -1,4 +1,18 @@
-# Codegeist 2026 — lane state (updated 2026-12-20 10:42+ WIB)
+# Codegeist 2026 — lane state (updated 2026-12-20 11:02+ WIB)
+
+- **20 Dec 11:02 WIB: C10 video PROVEN, proven 9/10.** Video publik
+  2:00 https://youtu.be/9veQDARE9qY (Public, Studio "Publik", watch page
+  terverifikasi browser induk; evidence deck slides+TTS dari capture live,
+  berlabel jujur, BUKAN screen recording). Flip C10 proven-live, verify
+  39/39, ledger head 3b14799d, live-pending tinggal C8 MCP-surface.
+  Bukti docs/VIDEO-EVIDENCE-20261220.md. Devpost final siap: placeholder
+  tinggal full installation link (di tangan induk, jangan regenerate).
+  SHOOT jujur sesudah video: Jarvis 755 (plafon 890), Groq 564 (plafon
+  840), median 660 — 950 TIDAK terbukti. Defect konsensus: impact tanpa
+  user/pilot, C8+uji install non-owner, video bukan screen recording.
+  today.ai 3 mesin = jalur browser induk, belum dijalankan pass ini.
+  Submit internal 22 Des 20:00 WIB atas kata Anatha, deadline 23 Des
+  03:00 WIB.
 
 - **20 Dec 10:36–10:42 WIB: capture C7+C9 PROVEN, link valid.** Rovo
   evaluate REL v2.4.0 DO NOT SHIP 30/100 receipt RR-3999e6c7, simulator

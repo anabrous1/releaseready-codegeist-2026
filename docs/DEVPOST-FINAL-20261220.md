@@ -1,13 +1,16 @@
 # ReleaseReady — Devpost fields final + installation-link plan (20 Des 2026)
 
-Status bukti 20 Des ±10:42 WIB: **C1–C7 + C9 proven (8/10)** —
+Status bukti 20 Des ±11:02 WIB: **C1–C7 + C9 + C10 proven (9/10)** —
 production v3 demo one-atlas-i3a3h, Rovo DO NOT SHIP 30/100 receipt
 RR-3999e6c7, write-back REL-3/4/5 + Confluence page 2490707 idempotent,
 installation link regenerated sesudah v3 + teruji valid (full link di
 tangan induk / re-copy Distribution page menit submit, jangan
-regenerate sesudah masuk Devpost). C8 MCP-surface + C10 video =
-live-pending jujur. Bukti: docs/CAPTURE-EVIDENCE-20261220.md.
-Verify 39/39, ledger head d3a02acf…, proven 8 live-pending 2.
+regenerate sesudah masuk Devpost). Video publik 2:00
+https://youtu.be/9veQDARE9qY (C10 proven-live; evidence deck dari
+capture live, berlabel jujur, bukan screen recording). C8 MCP-surface =
+live-pending jujur satu-satunya. Bukti: docs/CAPTURE-EVIDENCE-20261220.md
++ docs/VIDEO-EVIDENCE-20261220.md.
+Verify 39/39, ledger head 3b14799d…, proven 9 live-pending 1.
 Deadline 23 Des 03:00 WIB; submit internal 22 Des 20:00 WIB.
 Pot: juara kategori $15.000 ≈ Rp276.000.000; maks +bonus $16.500 ≈
 Rp303.600.000 (kurs Rp18.400/$).
@@ -62,7 +65,7 @@ jawab eksplisit di GHA, jangan bypass diam-diam.
 **Category:** Apps for Software Teams
 **Bonus prizes:** Best Agents — Rovo/Assignable agents · Best app with Atlassian MCP
 **Installation link:** [paste full link valid sesudah-v3 dari induk/Distribution page menit submit — signature AYABeEhI…, teruji membuka install page Jira+Confluence]
-**Demo video:** [placeholder terakhir — URL YouTube publik <5:00 sesudah rekam docs/VIDEO-PACKAGE-20261220.md, C10]
+**Demo video:** https://youtu.be/9veQDARE9qY (2:00, Public, judul "ReleaseReady — Codegeist 2026 Demo")
 **Built with:** Atlassian Forge, Rovo, Atlassian MCP, Jira, Confluence, JavaScript, Node.js
 
 Description / technology requirement / bonus write-ups / verification
@@ -71,7 +74,7 @@ challenges / accomplishments / what we learned / what's next:
 **tempel dari `docs/DEVPOST-DRAFT.md`** (sudah diselaraskan 20 Des:
 39 tests, C6 proven-live, challenges+learned terisi dari run asli,
 fixture 30/100 berlabel synthetic offline). Nol placeholder tersisa di
-draft selain installation link + video di atas.
+draft selain installation link di atas (video sudah terisi).
 
 Verification status yang boleh diklaim di menit submit = persis klaim
 C1–C10 yang statusnya proven di `docs/EVIDENCE-LEDGER.md` sesudah
@@ -85,5 +88,5 @@ terfile (kriteria flip: CAPTURE-SUBMIT-PACKAGE §1.7).
 - [x] Privacy/support publik https://releaseready-privacy.vercel.app/
 - [ ] Uji install link di site segar non-owner (gap bernama, bila bisa)
 - [ ] Capture C8 MCP-surface (Rovo Studio/custom agent) — opsional bonus
-- [ ] Rekam+upload video publik <5:00 (C10) → flip C10 → verify ulang
+- [x] Video publik 2:00 https://youtu.be/9veQDARE9qY → C10 flip → verify 39/39 proven 9/10
 - [ ] Paste fields §2 + draft + full installation link; submit ≤22 Des 20:00 WIB atas kata Anatha

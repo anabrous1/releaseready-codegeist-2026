@@ -5,8 +5,8 @@
     "pass": 39,
     "fail": 0
   },
-  "frozenContentHash": "0de015e0c35577953b608409725640c07c0c7fd2cf2f47619e3f2ab2bbfdfc9f",
-  "headHash": "d3a02acfee8168344c657ae64867deaa21adc5e86965a0d4120e9878de88f68c",
+  "frozenContentHash": "8611e70017cfc31aae086d2faec526f0cfa4e19402f3601d550907442f6caaef",
+  "headHash": "3b14799d5accf97c1ce0f4cfae8b61f83258121795b994cd99a9d57567d16b67",
   "claims": [
     {
       "id": "C1",
@@ -114,14 +114,15 @@
     },
     {
       "id": "C10",
-      "text": "Demo video <5:00 real app, one continuous run",
-      "status": "live-pending",
+      "text": "Demo video public 2:00 https://youtu.be/9veQDARE9qY (evidence deck from live capture, not screen recording)",
+      "status": "proven-live",
       "evidence": [
-        "docs/DEMO-VIDEO-SCRIPT.md"
+        "docs/VIDEO-EVIDENCE-20261220.md",
+        "docs/CAPTURE-EVIDENCE-20261220.md"
       ],
-      "evidenceHash": "f1d84cc8b1139ec9724e1789635adc7a708b93065b108b41250f4c52f8d8ed67",
+      "evidenceHash": "e73a5212c4773cf0f769d78267665969ff0c0e0b737e21d57f54d34686317618",
       "prevHash": "77176dc0f151c7e846b4fdfb2ad2537d612876aeb3d45f00076ffd99a675b074",
-      "hash": "d3a02acfee8168344c657ae64867deaa21adc5e86965a0d4120e9878de88f68c"
+      "hash": "3b14799d5accf97c1ce0f4cfae8b61f83258121795b994cd99a9d57567d16b67"
     }
   ]
 }

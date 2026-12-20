@@ -87,7 +87,8 @@ gate score is a deduction score, not a probability.
 | Write contract: no confirmation = zero writes, idempotent | yes | yes | **yes — REL-3/4/5 + Confluence page 2490707, repeat=no duplicates (C9 proven-live)** |
 | Forge deploy + install (v2.1.0, Jira + Confluence, releaseready.atlassian.net) | yes | n/a | **yes — GHA run 50569869616 (C6 proven-live)** |
 | Rovo round-trip + write-back | yes | n/a | **yes (C7+C9 proven-live, docs/CAPTURE-EVIDENCE-20261220.md)** |
-| MCP-surface invocation / demo video | yes | n/a | **not yet — C8/C10 live-pending** |
+| Demo video public 2:00 | yes | n/a | **yes — https://youtu.be/9veQDARE9qY (C10 proven-live, evidence deck from live capture)** |
+| MCP-surface invocation | yes | n/a | **not yet — C8 live-pending** |
 
 One command reproduces the offline proof (tests + three labelled
 synthetic cases: veto / evidence missing / clear):
@@ -105,12 +106,13 @@ npm run evidence  # tests + evidence bundle with verification ledger
 
 Production v3.0.0 live on demo site one-atlas-i3a3h.atlassian.net
 (Jira + Confluence, expires 2027-03-20); installation link generated
-after v3 and tested valid. Claims C1–C7 + C9 proven (8/10), C8
-MCP-surface invocation + C10 public video <5:00 live-pending — see
-`docs/EVIDENCE-LEDGER.md` + `docs/CAPTURE-EVIDENCE-20261220.md`.
+after v3 and tested valid. Claims C1–C7 + C9 + C10 proven (9/10), C8 MCP-surface invocation
+live-pending — see `docs/EVIDENCE-LEDGER.md` +
+`docs/CAPTURE-EVIDENCE-20261220.md` + `docs/VIDEO-EVIDENCE-20261220.md`.
+Demo video: https://youtu.be/9veQDARE9qY (2:00, public).
 Remaining before submit (internal 22 Dec 20:00 WIB, deadline 23 Dec
-03:00 WIB): record/upload video (docs/VIDEO-PACKAGE-20261220.md),
-optional C8 capture, paste Devpost fields, submit on entrant's word.
+03:00 WIB): optional C8 capture, paste Devpost fields, submit on
+entrant's word.
 
 ## Hard facts (verified against official rules, 2026-12-15)
 
