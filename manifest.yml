@@ -8,7 +8,8 @@ modules:
   rovo:agent:
     - key: release-ready-agent
       name: ReleaseReady
-      description: Answers "is this version safe to ship?" with a computed, evidence-backed gate verdict.
+      description: Answers "is this version safe to ship?" with a computed,
+        evidence-backed gate verdict.
       prompt: |
         You are ReleaseReady, a release-confidence teammate for software teams.
         When asked whether a release is ready to ship, call evaluate-release
@@ -74,8 +75,8 @@ modules:
       actionVerb: GET
       description: >
         Runs the deterministic release-gate check (blockers, completion,
-        ownership, dev status, incidents, docs freshness) and returns a
-        SHIP / SHIP WITH RISKS / DO NOT SHIP verdict with evidence.
+        ownership, dev status, incidents, docs freshness) and returns a SHIP /
+        SHIP WITH RISKS / DO NOT SHIP verdict with evidence.
       inputs:
         projectKey:
           title: Project key
@@ -102,10 +103,10 @@ modules:
       function: fn-simulateReleaseAction
       actionVerb: GET
       description: >
-        Counterfactual: re-scores the same live release facts with named
-        gates assumed fixed (blockers, completion, hygiene, dev,
-        incidents, docs) and returns the projected verdict and score.
-        Read-only; nothing is changed in Jira or Confluence.
+        Counterfactual: re-scores the same live release facts with named gates
+        assumed fixed (blockers, completion, hygiene, dev, incidents, docs) and
+        returns the projected verdict and score. Read-only; nothing is changed
+        in Jira or Confluence.
       inputs:
         projectKey:
           title: Project key
@@ -136,7 +137,8 @@ modules:
       name: Search release docs
       function: fn-searchReleaseDocs
       actionVerb: GET
-      description: Finds Confluence release notes / runbook pages for a version and reports how fresh they are.
+      description: Finds Confluence release notes / runbook pages for a version and
+        reports how fresh they are.
       inputs:
         versionName:
           title: Version name
@@ -148,9 +150,9 @@ modules:
       function: fn-draftReleaseNotes
       actionVerb: CREATE
       description: >
-        Builds release notes from completed issues (open issues listed as
-        known limitations). With a spaceKey, creates a Confluence draft page;
-        without one, returns the draft text.
+        Builds release notes from completed issues (open issues listed as known
+        limitations). With a spaceKey, creates a Confluence draft page; without
+        one, returns the draft text.
       inputs:
         projectKey:
           title: Project key
@@ -171,12 +173,14 @@ modules:
           title: Human confirmed the write
           type: boolean
           required: false
-          description: Set true ONLY after the human explicitly says yes; without it the action returns a preview and writes nothing
+          description: Set true ONLY after the human explicitly says yes; without it the
+            action returns a preview and writes nothing
     - key: create-gate-checklist
       name: Create gate fix checklist
       function: fn-createGateChecklist
       actionVerb: CREATE
-      description: Creates one Jira Task per failed/warned release gate, labelled releaseready.
+      description: Creates one Jira Task per failed/warned release gate, labelled
+        releaseready.
       inputs:
         projectKey:
           title: Project key
@@ -192,7 +196,8 @@ modules:
           title: Human confirmed the write
           type: boolean
           required: false
-          description: Set true ONLY after the human explicitly says yes; without it the action returns a preview and writes nothing
+          description: Set true ONLY after the human explicitly says yes; without it the
+            action returns a preview and writes nothing
   function:
     - key: fn-getReleaseScope
       handler: index.getReleaseScope
@@ -217,4 +222,4 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-REAL-APP-ID
+  id: ari:cloud:ecosystem::app/6e035bab-0c28-4d60-9cf9-9162d32966f1
