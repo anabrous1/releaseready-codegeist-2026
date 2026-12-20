@@ -1,8 +1,13 @@
 # ReleaseReady — Devpost fields final + installation-link plan (20 Des 2026)
 
-Status bukti saat dokumen ini ditulis: **C6 proven-live** (deploy+install
-v2.1.0, releaseready.atlassian.net, GHA run 50569869616). C7 Rovo, C8 MCP,
-C9 write-back, C10 video = live-pending (capture browser induk).
+Status bukti 20 Des ±10:42 WIB: **C1–C7 + C9 proven (8/10)** —
+production v3 demo one-atlas-i3a3h, Rovo DO NOT SHIP 30/100 receipt
+RR-3999e6c7, write-back REL-3/4/5 + Confluence page 2490707 idempotent,
+installation link regenerated sesudah v3 + teruji valid (full link di
+tangan induk / re-copy Distribution page menit submit, jangan
+regenerate sesudah masuk Devpost). C8 MCP-surface + C10 video =
+live-pending jujur. Bukti: docs/CAPTURE-EVIDENCE-20261220.md.
+Verify 39/39, ledger head d3a02acf…, proven 8 live-pending 2.
 Deadline 23 Des 03:00 WIB; submit internal 22 Des 20:00 WIB.
 Pot: juara kategori $15.000 ≈ Rp276.000.000; maks +bonus $16.500 ≈
 Rp303.600.000 (kurs Rp18.400/$).
@@ -56,8 +61,8 @@ jawab eksplisit di GHA, jangan bypass diam-diam.
 **Tagline:** "Can we ship?" becomes an evidence-linked decision — not an LLM guess — with explicit unknowns and the smallest sufficient path to readiness.
 **Category:** Apps for Software Teams
 **Bonus prizes:** Best Agents — Rovo/Assignable agents · Best app with Atlassian MCP
-**Installation link:** [SATU-SATUNYA placeholder link — isi dari §1 langkah 4 sesudah uji langkah 5; jangan submit sebelum terisi]
-**Demo video:** [placeholder video — URL YouTube publik <5:00, C10]
+**Installation link:** [paste full link valid sesudah-v3 dari induk/Distribution page menit submit — signature AYABeEhI…, teruji membuka install page Jira+Confluence]
+**Demo video:** [placeholder terakhir — URL YouTube publik <5:00 sesudah rekam docs/VIDEO-PACKAGE-20261220.md, C10]
 **Built with:** Atlassian Forge, Rovo, Atlassian MCP, Jira, Confluence, JavaScript, Node.js
 
 Description / technology requirement / bonus write-ups / verification
@@ -75,10 +80,10 @@ terfile (kriteria flip: CAPTURE-SUBMIT-PACKAGE §1.7).
 
 ## 3. Checklist sisa menuju submit 22 Des 20:00 WIB
 
-- [ ] fixVersion seed REL terisi (browser induk) → capture C7/C8/C9
-- [ ] Deploy+install production (§1.1–1.2), Distribution Sharing (§1.3)
-- [ ] Privacy/support ter-host publik → installation link Jira (+Confluence)
-- [ ] Uji install link sebagai juri (§1.5)
-- [ ] Video publik <5:00 (C10), skor persis dari log capture
-- [ ] Flip C7–C10 di tools/verify.mjs sesuai artefak → `npm run verify`
-- [ ] Paste fields §2 + draft; nol placeholder; submit atas kata Anatha
+- [x] Capture C7 Rovo + C9 write-back idempotent (CAPTURE-EVIDENCE)
+- [x] Deploy production v3 + Distribution Sharing + link valid teruji
+- [x] Privacy/support publik https://releaseready-privacy.vercel.app/
+- [ ] Uji install link di site segar non-owner (gap bernama, bila bisa)
+- [ ] Capture C8 MCP-surface (Rovo Studio/custom agent) — opsional bonus
+- [ ] Rekam+upload video publik <5:00 (C10) → flip C10 → verify ulang
+- [ ] Paste fields §2 + draft + full installation link; submit ≤22 Des 20:00 WIB atas kata Anatha

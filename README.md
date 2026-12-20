@@ -82,11 +82,12 @@ gate score is a deduction score, not a probability.
 
 | Capability | Implemented | Offline-tested | Live-verified |
 |---|---|---|---|
-| 7-gate verdict, UNKNOWN semantics, simulator, receipt | yes | yes (39 tests) | pending capture (C7) |
-| Raw REST-shape adapters | yes | yes | pending capture (C7) |
-| Write contract: no confirmation = zero writes, idempotent plan | yes | yes | pending capture (C9) |
+| 7-gate verdict, UNKNOWN semantics, simulator, receipt | yes | yes (39 tests) | **yes — DO NOT SHIP 30/100, receipt RR-3999e6c7 (C7 proven-live)** |
+| Raw REST-shape adapters | yes | yes | yes (C7 capture) |
+| Write contract: no confirmation = zero writes, idempotent | yes | yes | **yes — REL-3/4/5 + Confluence page 2490707, repeat=no duplicates (C9 proven-live)** |
 | Forge deploy + install (v2.1.0, Jira + Confluence, releaseready.atlassian.net) | yes | n/a | **yes — GHA run 50569869616 (C6 proven-live)** |
-| Rovo round-trip / MCP invocation / write-back / video | yes | n/a | **not yet — C7/C8/C9/C10 live-pending, capture in progress** |
+| Rovo round-trip + write-back | yes | n/a | **yes (C7+C9 proven-live, docs/CAPTURE-EVIDENCE-20261220.md)** |
+| MCP-surface invocation / demo video | yes | n/a | **not yet — C8/C10 live-pending** |
 
 One command reproduces the offline proof (tests + three labelled
 synthetic cases: veto / evidence missing / clear):
@@ -102,16 +103,14 @@ npm run evidence  # tests + evidence bundle with verification ledger
 
 ## Status and remaining path (20 Dec 2026)
 
-Deployed + installed: Forge v2.1.0 on releaseready.atlassian.net (Jira +
-Confluence), GHA run 50569869616 — claim C6 proven-live in
-`docs/EVIDENCE-LEDGER.md`. Remaining before submit (internal 22 Dec
-20:00 WIB, deadline 23 Dec 03:00 WIB): live capture C7 Rovo round-trip,
-C8 MCP invocation, C9 confirmed write-back, C10 public demo video <5:00,
-production-environment installation link for judges, then Devpost submit.
-Exact capture steps: `docs/CAPTURE-SUBMIT-PACKAGE-20261220.md`;
-installation-link plan + final Devpost fields:
-`docs/DEVPOST-FINAL-20261220.md`. Nothing is claimed live beyond C6
-until its capture artifact is filed.
+Production v3.0.0 live on demo site one-atlas-i3a3h.atlassian.net
+(Jira + Confluence, expires 2027-03-20); installation link generated
+after v3 and tested valid. Claims C1–C7 + C9 proven (8/10), C8
+MCP-surface invocation + C10 public video <5:00 live-pending — see
+`docs/EVIDENCE-LEDGER.md` + `docs/CAPTURE-EVIDENCE-20261220.md`.
+Remaining before submit (internal 22 Dec 20:00 WIB, deadline 23 Dec
+03:00 WIB): record/upload video (docs/VIDEO-PACKAGE-20261220.md),
+optional C8 capture, paste Devpost fields, submit on entrant's word.
 
 ## Hard facts (verified against official rules, 2026-12-15)
 

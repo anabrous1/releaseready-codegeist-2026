@@ -5,7 +5,7 @@ import { CLAIMS, chainClaims, sha256 } from '../tools/verify.mjs';
 test('claims manifest <=10, statuses honest', () => {
   assert.ok(CLAIMS.length <= 10);
   for (const [, , s] of CLAIMS) assert.ok(['proven-offline','proven-live','live-pending'].includes(s));
-  assert.equal(CLAIMS.filter(c=>c[2]==='live-pending').length, 4);
+  assert.equal(CLAIMS.filter(c=>c[2]==='live-pending').length, 2) // C8 MCP-surface + C10 video only;
 });
 test('hash chain deterministic and tamper-evident', () => {
   const mk = () => chainClaims(CLAIMS.map(([id,text,status]) =>

@@ -1,4 +1,15 @@
-# Codegeist 2026 — lane state (updated 2026-12-20 09:33+ WIB)
+# Codegeist 2026 — lane state (updated 2026-12-20 10:42+ WIB)
+
+- **20 Dec 10:36–10:42 WIB: capture C7+C9 PROVEN, link valid.** Rovo
+  evaluate REL v2.4.0 DO NOT SHIP 30/100 receipt RR-3999e6c7, simulator
+  60/100, docs search; Jira write-back REL-3/4/5 + Confluence page
+  2490707, preview=zero-write, repeat=no duplicates; installation link
+  regenerated sesudah production v3 teruji valid; usage $0. Flip:
+  C7+C9 proven-live, C8 MCP-surface + C10 video live-pending jujur.
+  Verify 39/39 proven 8/10 ledger head d3a02acf. Bukti
+  docs/CAPTURE-EVIDENCE-20261220.md, video docs/VIDEO-PACKAGE-20261220.md.
+  Sisa: rekam/upload video publik <5:00, C8 capture opsional, submit
+  internal 22 Des 20:00 WIB atas kata Anatha.
 
 - **20 Dec ±10:31–10:37 WIB: Confluence write-back 500/410 FIXED + production v3.**
   Akar: v1 `POST /wiki/rest/api/content` + `/content/search` deprecated/removed
@@ -96,3 +107,9 @@
   by connected dev tool (gate degrades gracefully); judges install the app
   themselves — installation link + setup instructions must work on a fresh
   site; video must show the real app functioning (<5:00, public YouTube).
+- SHOOT panel sesudah capture live (20 Des ±10:45 WIB, jujur): Jarvis
+  gpt-6.1-sol 760 sekarang / 835 dengan video; Groq gpt-oss-120b 520 /
+  590. Median sekarang 640, dengan video 712. 950 TIDAK terbukti —
+  pengungkit: video publik + capture C8 MCP-surface + uji install
+  non-owner. today.ai 3 mesin = jalur browser induk, belum dijalankan
+  pass ini.

@@ -1,12 +1,12 @@
 {
   "generatedBy": "npm run verify",
-  "site": "https://releaseready.atlassian.net/",
+  "site": "https://one-atlas-i3a3h.atlassian.net/",
   "tests": {
     "pass": 39,
     "fail": 0
   },
-  "frozenContentHash": "894846be1f9785399b272af43896c3ae707927a2bbf180a96b6a40852d2d4b5c",
-  "headHash": "49b2807d655b6819d0ad471c6d6813ab0db3e278b37292735641b1868aff0e68",
+  "frozenContentHash": "0de015e0c35577953b608409725640c07c0c7fd2cf2f47619e3f2ab2bbfdfc9f",
+  "headHash": "d3a02acfee8168344c657ae64867deaa21adc5e86965a0d4120e9878de88f68c",
   "claims": [
     {
       "id": "C1",
@@ -79,14 +79,15 @@
     },
     {
       "id": "C7",
-      "text": "Rovo agent round-trip on live site",
-      "status": "live-pending",
+      "text": "Rovo agent round-trip live demo site: DO NOT SHIP 30/100 receipt RR-3999e6c7, simulator 60/100, docs search",
+      "status": "proven-live",
       "evidence": [
-        "manifest.yml"
+        "manifest.yml",
+        "docs/CAPTURE-EVIDENCE-20261220.md"
       ],
-      "evidenceHash": "9f626b47e8a85c7976d4d0e14cc197d022d78a41b5ce4b21a38186a995da61b6",
+      "evidenceHash": "c3d7159f1142634b20c8eb65c0f2d2a7b7003e40fba35935a2df5948c21fe63c",
       "prevHash": "8b7c685eb5b548ac9c33e53e5f2067a9c3f9d9183454399f1d698df387343125",
-      "hash": "2455b49f84514530a5966269f012ed124a9f79ffb3f95612e1efd2311b2fb02e"
+      "hash": "9007300e57fe0e503db5c0a7f0be9f0924b84fa105bf7d3c6fa47848df12c6dd"
     },
     {
       "id": "C8",
@@ -96,19 +97,20 @@
         "manifest.yml"
       ],
       "evidenceHash": "9f626b47e8a85c7976d4d0e14cc197d022d78a41b5ce4b21a38186a995da61b6",
-      "prevHash": "2455b49f84514530a5966269f012ed124a9f79ffb3f95612e1efd2311b2fb02e",
-      "hash": "9a6c2ccba4d2b0b4cb05132111fa38d71fc54bb6d6e400b6d6b039ae11718ebc"
+      "prevHash": "9007300e57fe0e503db5c0a7f0be9f0924b84fa105bf7d3c6fa47848df12c6dd",
+      "hash": "b4b97b3ca881d113bd18136f41e25725bb6c1a038f649f3fc3915b68bbbf7c62"
     },
     {
       "id": "C9",
-      "text": "Confluence/Jira write-back execution live",
-      "status": "live-pending",
+      "text": "Write-back live: Jira REL-3/4/5 + Confluence page 2490707, preview=zero-write, repeat=no duplicates",
+      "status": "proven-live",
       "evidence": [
-        "src/index.js"
+        "src/index.js",
+        "docs/CAPTURE-EVIDENCE-20261220.md"
       ],
-      "evidenceHash": "8966a9727f785835f9ac107c1ea723a3759b4e4469b9e560315e5468d8328807",
-      "prevHash": "9a6c2ccba4d2b0b4cb05132111fa38d71fc54bb6d6e400b6d6b039ae11718ebc",
-      "hash": "12122d3e918860f9124dfc62ed8862ccfaf69575b986a106466e7e477eb70f08"
+      "evidenceHash": "56403abece216dda6ea64f9701a14865e10bce182503bea83df5f19b439fc413",
+      "prevHash": "b4b97b3ca881d113bd18136f41e25725bb6c1a038f649f3fc3915b68bbbf7c62",
+      "hash": "77176dc0f151c7e846b4fdfb2ad2537d612876aeb3d45f00076ffd99a675b074"
     },
     {
       "id": "C10",
@@ -118,8 +120,8 @@
         "docs/DEMO-VIDEO-SCRIPT.md"
       ],
       "evidenceHash": "f1d84cc8b1139ec9724e1789635adc7a708b93065b108b41250f4c52f8d8ed67",
-      "prevHash": "12122d3e918860f9124dfc62ed8862ccfaf69575b986a106466e7e477eb70f08",
-      "hash": "49b2807d655b6819d0ad471c6d6813ab0db3e278b37292735641b1868aff0e68"
+      "prevHash": "77176dc0f151c7e846b4fdfb2ad2537d612876aeb3d45f00076ffd99a675b074",
+      "hash": "d3a02acfee8168344c657ae64867deaa21adc5e86965a0d4120e9878de88f68c"
     }
   ]
 }
