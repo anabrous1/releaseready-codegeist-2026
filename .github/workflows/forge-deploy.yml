@@ -58,7 +58,17 @@ jobs:
       - name: Register app if manifest still has placeholder id
         run: |
           if grep -q "REPLACE-WITH-REAL-APP-ID" manifest.yml; then
-            forge register ReleaseReady --accept-terms --non-interactive
+            # Account has no Developer Space yet (run 50569371452): create one
+            # non-interactively (Forge CLI >=16.1), capture its id, register into it.
+            SPACE_OUT="$(forge developer-spaces create --name "ReleaseReady" --non-interactive 2>&1)" || true
+            echo "$SPACE_OUT"
+            SPACE_ID="$(printf '%s' "$SPACE_OUT" | grep -Eo '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}' | head -1 || true)"
+            if [ -n "$SPACE_ID" ]; then
+              forge register ReleaseReady --accept-terms --non-interactive --developer-space-id "$SPACE_ID"
+            else
+              echo "no space id parsed, falling back to personal app registration"
+              forge register ReleaseReady --accept-terms --non-interactive --personal
+            fi
             grep -q "REPLACE-WITH-REAL-APP-ID" manifest.yml && { echo "::error::register did not write a real app.id"; exit 1; }
             echo "registered, manifest app.id updated"
           else
