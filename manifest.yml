@@ -71,7 +71,7 @@ modules:
           description: Jira fixVersion name, for example v2.4
     - key: evaluate-release
       name: Evaluate release readiness
-      function: fn-evaluateReleaseAction
+      function: fn-evaluateRelease
       actionVerb: GET
       description: >
         Runs the deterministic release-gate check (blockers, completion,
@@ -100,7 +100,7 @@ modules:
           description: Optional per-team threshold, 0-100 (default 20)
     - key: simulate-release
       name: Simulate fixing release gates
-      function: fn-simulateReleaseAction
+      function: fn-simulateRelease
       actionVerb: GET
       description: >
         Counterfactual: re-scores the same live release facts with named gates
@@ -201,9 +201,9 @@ modules:
   function:
     - key: fn-getReleaseScope
       handler: index.getReleaseScope
-    - key: fn-evaluateReleaseAction
+    - key: fn-evaluateRelease
       handler: index.evaluateReleaseAction
-    - key: fn-simulateReleaseAction
+    - key: fn-simulateRelease
       handler: index.simulateReleaseAction
     - key: fn-searchReleaseDocs
       handler: index.searchReleaseDocs
@@ -216,6 +216,7 @@ permissions:
     - read:jira-work
     - write:jira-work
     - read:confluence-content.summary
+    - search:confluence
     - write:confluence-content
 app:
   runtime:
