@@ -60,7 +60,7 @@ jobs:
           if grep -q "REPLACE-WITH-REAL-APP-ID" manifest.yml; then
             # Account has no Developer Space yet (run 50569371452): create one
             # non-interactively (Forge CLI >=16.1), capture its id, register into it.
-            SPACE_OUT="$(forge developer-spaces create --name "ReleaseReady" --non-interactive 2>&1)" || true
+            SPACE_OUT="$(forge developer-spaces create ReleaseReady --json --non-interactive 2>&1)" || true
             echo "$SPACE_OUT"
             SPACE_ID="$(printf '%s' "$SPACE_OUT" | grep -Eo '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}' | head -1 || true)"
             if [ -n "$SPACE_ID" ]; then
