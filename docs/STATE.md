@@ -1,4 +1,17 @@
-# Codegeist 2026 — lane state (updated 2026-12-20; registrasi Devpost berhasil, menunggu token untuk provision)
+# Codegeist 2026 — lane state (updated 2026-12-20 09:33+ WIB)
+
+- **20 Dec pagi: deploy + install BERES v2.1.0** di
+  releaseready.atlassian.net (Jira + Confluence), GHA run 50569869616 —
+  **C6 proven-live**. C7 Rovo / C8 MCP / C9 write-back / C10 video =
+  live-pending, capture browser induk berjalan (Rovo entry belum ketemu,
+  fixVersion seed kosong sedang diperbaiki — scope kosong = gate scope
+  FAIL fail-closed, bukan SHIP palsu). Penyelarasan diskrepansi 20 Dec:
+  package.json 0.7.0→2.1.0, `npm test` kini menjalankan kedua berkas tes
+  (37 gates + 2 verify = **39/39**, akar selisih 37 vs 39), header
+  manifest EXAMPLE→DEPLOYED, README/Devpost 37→39 + status C6.
+  Installation-link plan + Devpost fields final:
+  docs/DEVPOST-FINAL-20261220.md. Deadline 23 Des 03:00 WIB, submit
+  internal 22 Des 20:00 WIB. Riwayat di bawah = catatan lama pra-deploy.
 
 - 20 Dec SHOOT 950+ pass (v0.6.0): panel jujur di bawah 950 (bukti hidup
   nol = plafon); first-screen card (badge/veto/UNKNOWN/score-bukan-

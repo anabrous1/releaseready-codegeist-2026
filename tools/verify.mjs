@@ -29,7 +29,7 @@ export const CLAIMS = [
   ['C3','Simulator minimum-path + fastest-path ladder','proven-offline',['src/core/gates.js']],
   ['C4','Write contract: no confirmation = zero writes, idempotent','proven-offline',['src/core/writeContract.js']],
   ['C5','Raw Jira/Confluence shape adapters','proven-offline',['src/core/adapters.js']],
-  ['C6','Forge deploy+install on releaseready.atlassian.net','live-pending',['manifest.yml']],
+  ['C6','Forge deploy+install on releaseready.atlassian.net (GHA run 50569869616, v2.1.0, Jira+Confluence)','proven-live',['manifest.yml','docs/CAPTURE-SUBMIT-PACKAGE-20261220.md']],
   ['C7','Rovo agent round-trip on live site','live-pending',['manifest.yml']],
   ['C8','rovo:mcp tool invocation live','live-pending',['manifest.yml']],
   ['C9','Confluence/Jira write-back execution live','live-pending',['src/index.js']],
@@ -71,15 +71,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     `Clean rerun on same tree must reproduce identical frozen + head hashes.\n\n`+
     `- Tests: pass ${pass}, fail ${fail}\n- Frozen content hash: \`${frozenHash}\`\n`+
     `- Ledger head hash: \`${ledger.headHash}\`\n- Live site: https://releaseready.atlassian.net/ `+
-    `(provisioned free, no card; Forge deploy pending Basic token)\n\n`+
+    `(provisioned free, no card; Forge deploy+install proven GHA run 50569869616)\n\n`+
     `| # | Claim | Status | Evidence | Hash |\n|---|---|---|---|---|\n`+
     claims.map(c=>`| ${c.id} | ${c.text} | ${c.status} | ${c.evidence.join(', ')} | \`${c.hash.slice(0,16)}…\` |`).join('\n')+
     `\n\nLive-pending claims are NOT proven until deploy/video evidence replaces them; `+
     `status flips only with a new hash-chained entry, never by editing history.\n\n`+
-    `## Deploy + video path (ready to fire)\n1. Forge login Basic email:token (vault-safe stdin) → register → lint → deploy → install releaseready.atlassian.net\n`+
-    `2. Seed PHX data → Rovo round-trip → MCP invoke → confirmed write-back, capture each\n`+
+    `## Deploy + video path (ready to fire)\n1. DONE 20 Des: register → lint → deploy → install releaseready.atlassian.net (run 50569869616)\n`+
+    `2. Seed REL-1/REL-2 done → Rovo round-trip → MCP invoke → confirmed write-back, capture each per docs/CAPTURE-SUBMIT-PACKAGE-20261220.md\n`+
     `3. Video <5:00 one continuous run per docs/DEMO-VIDEO-SCRIPT.md, no cuts hiding failures\n`+
-    `4. Clean rerun \`npm run verify\`, flip C6–C10 with live evidence, submit ≤22 Des 20:00 WIB\n`;
+    `4. Clean rerun \`npm run verify\`, flip C7–C10 with live evidence (C6 proven-live), submit ≤22 Des 20:00 WIB\n`;
   writeFileSync(join(root,'docs/EVIDENCE-LEDGER.md'), md);
-  console.log(`LEDGER head=${ledger.headHash} frozen=${frozenHash} claims=${claims.length} proven=${claims.filter(c=>c.status==='proven-offline').length} live-pending=${claims.filter(c=>c.status==='live-pending').length}`);
+  console.log(`LEDGER head=${ledger.headHash} frozen=${frozenHash} claims=${claims.length} proven=${claims.filter(c=>c.status.startsWith('proven')).length} live-pending=${claims.filter(c=>c.status==='live-pending').length}`);
 }

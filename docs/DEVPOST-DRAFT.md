@@ -58,12 +58,13 @@ degrades to an honest "no data" gate instead of failing.
 
 ## Verification status (honest ledger)
 
-Implemented + offline-tested (37 tests, `npm run evidence` reproduces
-the bundle): gate engine, UNKNOWN/truncation honesty, simulator,
-raw-shape adapters, write contract. Live-verified on a real Atlassian
-site: [UPDATE AT SUBMIT — deploy/install, Rovo round-trip, MCP call,
-write-back, video; do not submit claiming any of these until each has
-actually run].
+Implemented + offline-tested (39 tests, `npm run verify` reproduces the
+hash-anchored evidence ledger): gate engine, UNKNOWN/truncation honesty,
+simulator, raw-shape adapters, write contract. Live-verified on a real
+Atlassian site: Forge deploy + install v2.1.0 on
+releaseready.atlassian.net (Jira + Confluence). Rovo round-trip, MCP
+invocation, confirmed write-back, and the demo video are captured
+separately and claimed only with their filed artifacts.
 
 ## Judge setup instructions
 
@@ -101,17 +102,23 @@ idempotent Jira checklist tasks per failed gate.
 Forge + Rovo: `rovo:agent`, six `action` modules (4 GET, 2 CREATE) over
 Jira/Confluence REST via `@forge/api`, `rovo:mcp` exposing the GET actions.
 The verdict engine is pure, dependency-free, and unit-tested offline
-(37 tests), including raw Jira/Confluence REST response shapes piped
+(39 tests), including raw Jira/Confluence REST response shapes piped
 through the adapters to a verdict, threshold boundaries, veto
 precedence, truncated-read handling, and the exact demo fixture:
-messy board = DO NOT SHIP 30, gates fixed = SHIP 100. The rendered
+messy board = DO NOT SHIP 30, gates fixed = SHIP 100 (synthetic offline fixture, labelled as such; the live demo runs on the real site). The rendered
 decision card (real engine output on the synthetic fixture, labelled
-as such) is in docs/DECISION-CARD-SAMPLE.md. [UPDATE LIVE if changed.]
+as such) is in docs/DECISION-CARD-SAMPLE.md.
 
 ## Challenges we ran into
-[ISI DARI RUN ASLI — contoh jujur yang mungkin: dev-status applicationType
-berbeda per dev tool sehingga gate dev harus degrade jujur; bentuk payload
-action Rovo; scope Confluence dari forge lint. Jangan mengarang.]
+Forge lint is unforgiving in useful ways: function keys must stay short
+(<=23 chars) and Confluence search needs its own `search:confluence`
+scope, which only surfaced at lint time. Non-interactive deploy/install
+needed explicit environment flags. On the data side, a release whose
+issues carry no fixVersion is an empty scope — ReleaseReady fails that
+closed (scope gate FAIL, never a silent SHIP), which forced our own demo
+seed to be honest. Dev-status data varies by connected dev tool, so that
+gate degrades to an explicit "no data" UNKNOWN instead of crashing or
+faking green.
 
 ## Accomplishments we're proud of
 A verdict an LLM cannot hallucinate: deterministic, reproducible, evidence-
@@ -122,7 +129,10 @@ and writes ask first and never duplicate. ReleaseReady doesn't let AI decide whe
 rules decide, the evidence explains why, and humans approve the follow-up.
 
 ## What we learned
-[ISI DARI RUN ASLI.]
+An LLM teammate is trustworthy exactly where it cannot improvise: put
+the verdict in deterministic, unit-tested code, let the agent narrate
+evidence, make missing evidence read UNKNOWN, and enforce
+human-confirmed writes in the handler — not in the prompt.
 
 ## What's next for ReleaseReady
 Teamwork Graph context, per-team gate thresholds, release calendar view.

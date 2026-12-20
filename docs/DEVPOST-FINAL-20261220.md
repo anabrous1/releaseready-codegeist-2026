@@ -1,0 +1,84 @@
+# ReleaseReady — Devpost fields final + installation-link plan (20 Des 2026)
+
+Status bukti saat dokumen ini ditulis: **C6 proven-live** (deploy+install
+v2.1.0, releaseready.atlassian.net, GHA run 50569869616). C7 Rovo, C8 MCP,
+C9 write-back, C10 video = live-pending (capture browser induk).
+Deadline 23 Des 03:00 WIB; submit internal 22 Des 20:00 WIB.
+Pot: juara kategori $15.000 ≈ Rp276.000.000; maks +bonus $16.500 ≈
+Rp303.600.000 (kurs Rp18.400/$).
+
+## 1. Installation link — rencana persis (langkah induk/browser + GHA)
+
+Fakta mekanisme (sumber: developer.atlassian.com/platform/forge/
+staging-and-production-apps + panduan distribusi Forge, dibaca 20 Des):
+installation link lahir dari **developer console → app → Distribution**,
+dan app yang dibagikan ke non-kontributor harus ter-deploy di
+**production environment**; status "Not sharing"/sharing-dalam-organisasi
+membuat juri kena access-denied. Link yang di-regenerate membunuh link lama.
+
+Urutan eksekusi (jangan dibalik):
+1. **Deploy production**: `forge deploy -e production` (via GHA route yang
+   sama dengan run 50569869616; nol scope baru — manifest saat ini 5 scope:
+   read/write jira-work, read:confluence-content.summary,
+   search:confluence, write:confluence-content). Catat versi production
+   yang lahir (bisa ≠2.1.0; sebut apa adanya di Devpost bila beda).
+2. **Install production ke site demo**: `forge install -e production`
+   ke releaseready.atlassian.net (Jira + Confluence), supaya video/capture
+   dan yang juri install adalah build yang sama. Bila install production
+   menimpa development, capture C7–C9 sesudah langkah ini = bukti build
+   production. Urutan ideal: langkah 1–2 DULU, baru capture final.
+3. **Distribution**: developer console → ReleaseReady → Distribution →
+   Distribution controls → Edit → **Sharing** (BUKAN "within organization").
+   Isi wajib: company/department, support contact URL, privacy policy URL,
+   stores-personal-data = **No** (app tidak menyimpan data; baca-tulis
+   langsung via REST asUser, nol storage Forge). Teks privacy/support
+   siap-hosting: `docs/PRIVACY-SUPPORT.md` — host di GitHub repo publik
+   (raw/blob URL) atau Vercel; URL harus bisa dibuka tanpa login.
+4. **Generate link**: bagian Installation link → pilih produk **Jira** →
+   copy link. Ulangi untuk **Confluence** bila console memberi link
+   per-produk (app memakai kedua produk; judge setup menyebut keduanya).
+5. **Uji sebagai juri**: buka link di sesi bersih (bukan akun owner),
+   install ke site uji, jalankan judge setup §2 persis teksnya sampai
+   verdict keluar. Link yang hanya jalan untuk owner = belum jadi.
+6. **Bekukan**: sesudah link masuk Devpost, JANGAN regenerate link dan
+   jangan deploy production yang mengubah scope (major version bump bisa
+   memaksa reinstall juri). Perbaikan kode sesudah submit hanya bila link
+   tetap hidup + diuji ulang.
+
+Risiko bernama: (a) privacy/support URL belum ter-host = langkah 3 macet;
+(b) Rovo butuh site berbayar/trial — judge setup sudah menyebutnya;
+(c) deploy production pertama bisa meminta approve major-version rules —
+jawab eksplisit di GHA, jangan bypass diam-diam.
+
+## 2. Devpost fields — final, placeholder hanya yang memang belum ada buktinya
+
+**Project name:** ReleaseReady
+**Tagline:** "Can we ship?" becomes an evidence-linked decision — not an LLM guess — with explicit unknowns and the smallest sufficient path to readiness.
+**Category:** Apps for Software Teams
+**Bonus prizes:** Best Agents — Rovo/Assignable agents · Best app with Atlassian MCP
+**Installation link:** [SATU-SATUNYA placeholder link — isi dari §1 langkah 4 sesudah uji langkah 5; jangan submit sebelum terisi]
+**Demo video:** [placeholder video — URL YouTube publik <5:00, C10]
+**Built with:** Atlassian Forge, Rovo, Atlassian MCP, Jira, Confluence, JavaScript, Node.js
+
+Description / technology requirement / bonus write-ups / verification
+status / judge setup / inspiration / what it does / how we built it /
+challenges / accomplishments / what we learned / what's next:
+**tempel dari `docs/DEVPOST-DRAFT.md`** (sudah diselaraskan 20 Des:
+39 tests, C6 proven-live, challenges+learned terisi dari run asli,
+fixture 30/100 berlabel synthetic offline). Nol placeholder tersisa di
+draft selain installation link + video di atas.
+
+Verification status yang boleh diklaim di menit submit = persis klaim
+C1–C10 yang statusnya proven di `docs/EVIDENCE-LEDGER.md` sesudah
+`npm run verify` terakhir. C7–C10 naik hanya dengan artefak capture
+terfile (kriteria flip: CAPTURE-SUBMIT-PACKAGE §1.7).
+
+## 3. Checklist sisa menuju submit 22 Des 20:00 WIB
+
+- [ ] fixVersion seed REL terisi (browser induk) → capture C7/C8/C9
+- [ ] Deploy+install production (§1.1–1.2), Distribution Sharing (§1.3)
+- [ ] Privacy/support ter-host publik → installation link Jira (+Confluence)
+- [ ] Uji install link sebagai juri (§1.5)
+- [ ] Video publik <5:00 (C10), skor persis dari log capture
+- [ ] Flip C7–C10 di tools/verify.mjs sesuai artefak → `npm run verify`
+- [ ] Paste fields §2 + draft; nol placeholder; submit atas kata Anatha

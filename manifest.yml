@@ -1,9 +1,8 @@
-# ReleaseReady — Forge manifest (EXAMPLE / scaffold)
-# Before deploy: run `forge create` (or `forge register`) on the entrant's
-# Atlassian account so app.id below is replaced with the real app ID,
-# then `forge lint` + `forge deploy` + `forge install` on a dev site
-# where Rovo is enabled. Syntax follows Atlassian's rovo:agent / action /
-# rovo:mcp manifest reference (checked 2026-12-15).
+# ReleaseReady — Forge manifest (DEPLOYED v2.1.0, 20 Dec 2026)
+# app.id below is the real registered app; deployed + installed on
+# releaseready.atlassian.net (Jira + Confluence), GHA run 50569869616.
+# Header aligned 20 Dec 2026; comment-only change, no module/scope change.
+# Syntax follows Atlassian's rovo:agent / action / rovo:mcp reference.
 modules:
   rovo:agent:
     - key: release-ready-agent

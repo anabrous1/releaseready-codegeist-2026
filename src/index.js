@@ -2,11 +2,10 @@
 // Thin adapters: fetch facts from Jira/Confluence REST, delegate every
 // decision to the pure gate engine in src/core/ (offline-tested).
 //
-// LIVE-VERIFY TODOs (need a real Atlassian dev site; none touched yet):
-//  - exact action payload shape for inputs (payload vs payload.inputs)
-//  - dev-status applicationType per connected dev tool (best-effort below)
-//  - Confluence scope names via `forge lint` / deploy on the dev site
-// See docs/DEPLOY-CHECKLIST-20DEC.md — each TODO has a named check + fallback.
+// Deployed v2.1.0 on releaseready.atlassian.net (GHA run 50569869616).
+// Still to prove live (capture C7-C9): exact Rovo action payload shape
+// (payload vs payload.inputs — both handled), dev-status applicationType
+// per connected dev tool (best-effort below, degrades to UNKNOWN).
 import api, { route } from '@forge/api';
 import { evaluateRelease, formatVerdict, simulateRelease } from './core/gates.js';
 import { buildReleaseNotes } from './core/releaseNotes.js';

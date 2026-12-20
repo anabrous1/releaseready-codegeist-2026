@@ -5,8 +5,8 @@
     "pass": 39,
     "fail": 0
   },
-  "frozenContentHash": "d09040afb00e9dbf969e553b0ebc515fd634383b83ab29254717d1b914b6c168",
-  "headHash": "03867731b17ce300ca3c051537e6580f00ce3a3593667f330f12ec6c571db2a8",
+  "frozenContentHash": "9679d5ac4d7942cf33fde16dfca483df6be32428134d631db448e935ef365351",
+  "headHash": "267f601b5c9f902b608da997cde06aeb56400158994cf8c878403c15e5bd6613",
   "claims": [
     {
       "id": "C1",
@@ -67,14 +67,15 @@
     },
     {
       "id": "C6",
-      "text": "Forge deploy+install on releaseready.atlassian.net",
-      "status": "live-pending",
+      "text": "Forge deploy+install on releaseready.atlassian.net (GHA run 50569869616, v2.1.0, Jira+Confluence)",
+      "status": "proven-live",
       "evidence": [
-        "manifest.yml"
+        "manifest.yml",
+        "docs/CAPTURE-SUBMIT-PACKAGE-20261220.md"
       ],
-      "evidenceHash": "a3fbbea7cf943fbfeaf6ff8475835f74d0a204ce3edc44dcc637ee879733ac1b",
+      "evidenceHash": "48a9e0c0d9935b780f1726bf4f98ddf9faaef3c61bd2d2e2611f6567402d7b03",
       "prevHash": "b4dcbe8dd0910e95544c5abaeb8d2c265b7343c44a56f2c62d561cd7e530a5a2",
-      "hash": "83c478dcaa50418933f229c5632e7d13c0f0345c4740ac8bab70fcc291daae45"
+      "hash": "122ccdc3bcb017ed287eb108d3b5f26ea836cacf6829503a935dd0fce0b0c4dd"
     },
     {
       "id": "C7",
@@ -83,9 +84,9 @@
       "evidence": [
         "manifest.yml"
       ],
-      "evidenceHash": "a3fbbea7cf943fbfeaf6ff8475835f74d0a204ce3edc44dcc637ee879733ac1b",
-      "prevHash": "83c478dcaa50418933f229c5632e7d13c0f0345c4740ac8bab70fcc291daae45",
-      "hash": "f0ccd5f8649f0282f0a754f62e0daff8a596e1c1325962fa904d550d6eca45fc"
+      "evidenceHash": "3fd1ada1e825cde2a98021e72de53fb446ede12d4ac74883599d7820c62e9676",
+      "prevHash": "122ccdc3bcb017ed287eb108d3b5f26ea836cacf6829503a935dd0fce0b0c4dd",
+      "hash": "070a94af27f69dc1694e7bc4f24478340fd335814f3e8fee6f18b3e4e3ead23e"
     },
     {
       "id": "C8",
@@ -94,9 +95,9 @@
       "evidence": [
         "manifest.yml"
       ],
-      "evidenceHash": "a3fbbea7cf943fbfeaf6ff8475835f74d0a204ce3edc44dcc637ee879733ac1b",
-      "prevHash": "f0ccd5f8649f0282f0a754f62e0daff8a596e1c1325962fa904d550d6eca45fc",
-      "hash": "26efeb6df531f55d85259f72fc9be9f1a1fcccc5af414bf86248d6baca20f243"
+      "evidenceHash": "3fd1ada1e825cde2a98021e72de53fb446ede12d4ac74883599d7820c62e9676",
+      "prevHash": "070a94af27f69dc1694e7bc4f24478340fd335814f3e8fee6f18b3e4e3ead23e",
+      "hash": "906b5a3259067b7209dc91a822099eb11cc05123975ae45c27567125af1e3896"
     },
     {
       "id": "C9",
@@ -105,9 +106,9 @@
       "evidence": [
         "src/index.js"
       ],
-      "evidenceHash": "482ee4c4df29b0c3324c37dcefda79a683085678db5c3210caf74bf9ed3f4cd1",
-      "prevHash": "26efeb6df531f55d85259f72fc9be9f1a1fcccc5af414bf86248d6baca20f243",
-      "hash": "f474551708b3d6b63081984285d28b8fdf37ec24e5ada0869ca1e297a74989ea"
+      "evidenceHash": "387c21b1e28ac6bde68b6312bc792c07e8a9aad6168be5e0922715d4cf72e1ed",
+      "prevHash": "906b5a3259067b7209dc91a822099eb11cc05123975ae45c27567125af1e3896",
+      "hash": "bfcf53ee475fb2e9d2cdd950937bc32b4139e47b4189f8f5bf7c85bee163a7ba"
     },
     {
       "id": "C10",
@@ -117,8 +118,8 @@
         "docs/DEMO-VIDEO-SCRIPT.md"
       ],
       "evidenceHash": "c58772f14c03dcacd6a2cf2ed41326aaf604677a0a7ead509d5e11a3783b15e4",
-      "prevHash": "f474551708b3d6b63081984285d28b8fdf37ec24e5ada0869ca1e297a74989ea",
-      "hash": "03867731b17ce300ca3c051537e6580f00ce3a3593667f330f12ec6c571db2a8"
+      "prevHash": "bfcf53ee475fb2e9d2cdd950937bc32b4139e47b4189f8f5bf7c85bee163a7ba",
+      "hash": "267f601b5c9f902b608da997cde06aeb56400158994cf8c878403c15e5bd6613"
     }
   ]
 }
