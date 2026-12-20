@@ -1,5 +1,21 @@
 # Codegeist 2026 — lane state (updated 2026-12-20 09:33+ WIB)
 
+- **20 Dec ±10:31–10:37 WIB: Confluence write-back 500/410 FIXED + production v3.**
+  Akar: v1 `POST /wiki/rest/api/content` + `/content/search` deprecated/removed
+  di Cloud (410, tampil 500 di agent). Fix commit 82908f0: create via REST v2
+  `POST /wiki/api/v2/pages` (spaceId lookup `GET /wiki/api/v2/spaces?keys=`,
+  idempotensi `GET /wiki/api/v2/pages?space-id=&title=`), docs search via CQL
+  `/wiki/rest/api/search`, seed tool v2, scope granular
+  read:space/read:page/write:page:confluence. Scope baru = MAJOR version:
+  run 50576146104 lint approval gagal (diperbaiki caa6469), run 50576230840
+  deploy production **v3.0.0** hijau tapi install plain no-op (Outdated v2,
+  diperbaiki 4a56d55 upgrade-first), run **50576397410** upgrade Jira+Confluence
+  demo one-atlas-i3a3h **Version 3 Up-to-date**. Seed v2 terbukti HTTP 200
+  spaceId=2523140, summary results=1. Verify 39/39 PASS.
+  **Installation link lama INVALID karena major scope change** — wajib
+  regenerate di Developer Console > Distribution SESUDAH deploy production
+  v3 ini (tidak ada CLI/API), lalu uji sebagai juri. Retest write-back
+  Confluence via Rovo = browser induk (C9 belum diklaim sebelum capture).
 - **20 Dec ±09:54–10:05 WIB: Rovo route + production BERES via GHA.**
   Diagnosis resmi: Cloud developer site tidak termasuk Rovo (Atlassian
   staff); rute gratis tanpa kartu = Forge demo site. Run 50572763980:
