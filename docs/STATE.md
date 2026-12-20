@@ -1,4 +1,18 @@
-# Codegeist 2026 — lane state (updated 2026-12-20 11:02+ WIB)
+# Codegeist 2026 — lane state (updated 2026-12-21 ±04:54 WIB)
+
+- **21 Des ±04:54 WIB: SUBMITTED + C8 paket siap, belum terbukti.**
+  ReleaseReady SUBMITTED Devpost 1356407
+  https://devpost.com/software/releaseready-osn849 (per konteks induk
+  21 Des; edit s.d. **23 Des 03:00 WIB**). Maks $16.500 ≈
+  Rp303.600.000, bonus MCP $1.500 ≈ Rp27.600.000. C8 tetap
+  live-pending jujur (proven 9/10, verify 39/39 ulang 21 Des, ledger
+  head 3b14799d…, frozen baru 3ed21633… sesudah perbaikan script).
+  Rute API-token Basic tertutup bukti; paket browser:
+  docs/C8-MCP-PROBE-20261221.md §Update ±04:54 (admin Enable tools →
+  script OAuth PKCE di VM → consent browser VM → evidence JSON →
+  edit Devpost HANYA bila proven=true). Dry-run ulang 21 Des: DCR
+  HTTP 201. Nol edit Devpost, nol klaim C8 dinaikkan pass ini.
+
 
 - **20 Dec 11:02 WIB: C10 video PROVEN, proven 9/10.** Video publik
   2:00 https://youtu.be/9veQDARE9qY (Public, Studio "Publik", watch page

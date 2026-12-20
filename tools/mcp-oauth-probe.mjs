@@ -78,21 +78,39 @@ authUrl.search = new URLSearchParams({
 console.log("\nAUTHORIZE_URL (open in signed-in browser, pick demo site, Accept):\n" + authUrl.toString() + "\n");
 if (process.argv.includes("--dry-run")) process.exit(0);
 
-// 3. Wait for the localhost callback.
+// 3. Wait for the localhost callback. NOTE: 127.0.0.1 only lands if the
+// consent browser runs on THIS VM (Cooper browser). If consent happens on
+// another device, the redirect page will not load there — copy the full
+// callback URL from that browser's address bar and paste it as one stdin
+// line to this process; it is parsed the same way (state still checked).
 const code = await new Promise((resolve, reject) => {
+  let settled = false;
+  const done = (fn, val) => { if (!settled) { settled = true; server.close(); process.stdin.pause(); fn(val); } };
+  const handle = (url) => {
+    const err = url.searchParams.get("error");
+    if (err) done(reject, new Error(`OAuth error: ${err} ${url.searchParams.get("error_description") ?? ""}`));
+    else if (url.searchParams.get("state") !== state) done(reject, new Error("state mismatch"));
+    else if (!url.searchParams.get("code")) done(reject, new Error("callback without code"));
+    else done(resolve, url.searchParams.get("code"));
+  };
   const server = createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1:6274");
     if (url.pathname !== "/oauth/callback") { res.writeHead(404).end(); return; }
-    const err = url.searchParams.get("error");
     res.writeHead(200, { "Content-Type": "text/html" })
       .end("<h1>ReleaseReady C8 probe: callback received, you can close this tab.</h1>");
-    server.close();
-    if (err) reject(new Error(`OAuth error: ${err} ${url.searchParams.get("error_description") ?? ""}`));
-    else if (url.searchParams.get("state") !== state) reject(new Error("state mismatch"));
-    else resolve(url.searchParams.get("code"));
+    handle(url);
   });
-  server.listen(6274, "127.0.0.1", () => console.log("listening on", REDIRECT, "(10 min timeout)"));
-  setTimeout(() => { server.close(); reject(new Error("callback timeout")); }, 600_000);
+  server.on("error", (e) => done(reject, new Error(`callback server: ${e.message} (port 6274 busy?)`)));
+  server.listen(6274, "127.0.0.1", () => console.log("listening on", REDIRECT, "(30 min timeout; or paste full callback URL on stdin)"));
+  let buf = "";
+  process.stdin.setEncoding("utf8");
+  process.stdin.on("data", (chunk) => {
+    buf += chunk;
+    const line = buf.split("\n")[0].trim();
+    if (!line || !buf.includes("\n")) return;
+    try { handle(new URL(line)); } catch { done(reject, new Error("stdin line is not a callback URL")); }
+  });
+  setTimeout(() => done(reject, new Error("callback timeout (30 min) — rerun script for a fresh authorize URL")), 1_800_000);
 });
 console.log("authorization code received");
 
@@ -144,7 +162,8 @@ await rpc("notifications/initialized", {}, null, init.sessionId).catch(() => {})
 const list = await rpc("tools/list", {}, 2, init.sessionId);
 const tools = list.json?.result?.tools ?? [];
 console.log("tools/list -> HTTP", list.status, "tools:", tools.map((t) => t.name).join(", ") || JSON.stringify(list.json).slice(0, 600));
-const evalTool = tools.find((t) => t.name.startsWith("evaluate-release"));
+// Exposed name may carry an app/server prefix or underscores; match loosely.
+const evalTool = tools.find((t) => /evaluate[-_]?release/i.test(t.name));
 let call = null;
 if (evalTool) {
   call = await rpc("tools/call", {
@@ -152,15 +171,28 @@ if (evalTool) {
   }, 3, init.sessionId);
   console.log(`tools/call ${evalTool.name} -> HTTP`, call.status, JSON.stringify(call.json).slice(0, 3000));
 }
+// MCP tool errors can arrive as HTTP 200 with result.isError=true — that is
+// NOT proof. Proven requires: initialize 200, tools/list 200 with the
+// evaluate tool present, tools/call 200, no JSON-RPC error, isError not true,
+// and a non-empty result content/structuredContent.
+const callResult = call?.json?.result;
+const proven = init.status === 200 && list.status === 200 && !!evalTool
+  && call?.status === 200 && !call.json?.error && callResult?.isError !== true
+  && ((callResult?.content?.length ?? 0) > 0 || !!callResult?.structuredContent);
 const evidence = {
   capturedAt: new Date().toISOString(),
   endpoint: RESOURCE,
+  proven,
   initialize: { status: init.status, traceId: init.traceId, serverInfo: init.json?.result?.serverInfo ?? null },
-  toolsList: { status: list.status, traceId: list.traceId, tools: tools.map((t) => t.name) },
-  toolsCall: call ? { status: call.status, traceId: call.traceId, tool: evalTool.name, result: call.json } : null,
+  toolsList: {
+    status: list.status, traceId: list.traceId,
+    tools: tools.map((t) => ({ name: t.name, inputKeys: Object.keys(t.inputSchema?.properties ?? {}) })),
+  },
+  toolsCall: call ? { status: call.status, traceId: call.traceId, tool: evalTool.name, arguments: { projectKey: "REL", versionName: "v2.4.0" }, result: call.json } : null,
 };
 writeFileSync(new URL("../docs/C8-MCP-OAUTH-EVIDENCE.json", import.meta.url), JSON.stringify(evidence, null, 2));
 console.log("\nevidence written to docs/C8-MCP-OAUTH-EVIDENCE.json (no tokens)");
-console.log(call?.status === 200 && !call.json?.error
-  ? "C8 PROVEN: genuine MCP tools/call answered over OAuth."
-  : "C8 NOT proven in this run — see statuses above (empty site picker = admin Enable tools still off).");
+console.log(proven
+  ? "C8 PROVEN: genuine MCP tools/call answered over OAuth (isError not set, content present)."
+  : "C8 NOT proven in this run — see statuses above (empty site picker = admin Enable tools still off; isError=true = tool ran but failed, not proof).");
+if (!proven) process.exitCode = 2;

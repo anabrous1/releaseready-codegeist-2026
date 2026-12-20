@@ -3,7 +3,7 @@
 One command: `npm run verify` (tests → validate → rehearse → evidence → this ledger). Clean rerun on same tree must reproduce identical frozen + head hashes.
 
 - Tests: pass 39, fail 0
-- Frozen content hash: `8611e70017cfc31aae086d2faec526f0cfa4e19402f3601d550907442f6caaef`
+- Frozen content hash: `3ed21633d470b466a10f3d1169fd716ae84cad2d36eceb85ae25a375013ee3bf`
 - Ledger head hash: `3b14799d5accf97c1ce0f4cfae8b61f83258121795b994cd99a9d57567d16b67`
 - Live demo site: https://one-atlas-i3a3h.atlassian.net/ (production v3, expires 2027-03-20; capture docs/CAPTURE-EVIDENCE-20261220.md)
 
