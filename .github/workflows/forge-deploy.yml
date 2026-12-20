@@ -98,8 +98,8 @@ jobs:
         run: |
           for product in Jira Confluence; do
             echo "=== $product ==="
-            forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --non-interactive \
-              || forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --upgrade --non-interactive
+            forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --environment development --non-interactive \
+              || forge install --site "${{ inputs.site }}" --product "$product" --confirm-scopes --upgrade --environment development --non-interactive
           done
 
       - name: Proof - installation list
