@@ -41,8 +41,18 @@ Jira+Confluence ke target → seed REST idempoten
 space ReleaseRea + demo summary; mirror-seed terdeteksi, nol duplikat)
 → `forge install list` sebagai bukti.
 
-Run yang ditembak pass ini dicatat di docs/STATE.md sesudah hasil
-terbaca dari log GHA (bukan dari niat).
+Hasil terbaca dari log GHA 20 Des 2026:
+- Run **50572763980**: provision RUNNING (CLI watch timeout, lanjut
+  background), **deploy production v2.0.0** sukses, install production
+  Jira+Confluence ke **one-atlas-i3a3h.atlassian.net** sukses; seed
+  gagal karena host belum terparse dari output provision.
+- Perbaikan workflow (commit ecca937): seed me-reveal host via
+  provision ulang, input `do_deploy`, proof selalu jalan.
+- Run **50573329456 hijau penuh**: demo site active, expires
+  **2027-03-20**; seed REL-1 To Do Highest v2.4.0, REL-2 Done v2.3.1,
+  space ReleaseRea, demo summary pageId 2555905; `forge install list`
+  4 instalasi up-to-date (production demo Jira+Confluence versi 2,
+  development releaseready Jira+Confluence versi 2).
 
 ## Production + distribution sharing + installation link
 
@@ -60,9 +70,11 @@ terbaca dari log GHA (bukan dari niat).
 - Privacy/support URL wajib bisa dibuka tanpa login. Repo
   anabrous1/releaseready-codegeist-2026 berstatus **PRIVATE**
   (terbaca gh 20 Des), jadi URL GitHub repo itu TIDAK bisa dipakai.
-  Teks siap host: `docs/PRIVACY-SUPPORT.md`. Hosting publik =
-  langkah browser induk (Vercel/GitHub publik) sebelum Distribution
-  diisi; jangan jadikan repo publik tanpa kata Anatha.
+  Teks `docs/PRIVACY-SUPPORT.md` kini ter-host publik di
+  **https://releaseready-privacy.vercel.app/** (Vercel project
+  releaseready-privacy, deployment dpl_CsnXrHSTZ4HDrgSujXsU9u779JFg
+  READY production; curl tanpa login HTTP 200, judul terbaca).
+  URL inilah yang diisi ke Distribution (privacy + support).
 - Sesudah link lahir: uji sebagai juri (sesi bersih, install dari
   link, judge setup sampai verdict), lalu bekukan — regenerate link
   membunuh link lama; deploy production pengubah scope sesudah
@@ -70,14 +82,17 @@ terbaca dari log GHA (bukan dari niat).
 
 ## Browser requirement persis (induk)
 
-1. Demo site host dari log GHA → login → Rovo Chat → Browse Agents →
+1. Login https://one-atlas-i3a3h.atlassian.net → Rovo Chat → Browse Agents →
    Enable ReleaseReady → capture C7 (prompt REL v2.4.0), C8 (Rovo
    Studio MCP tool), C9 (preview→confirmed write-back) sesuai
    CAPTURE-SUBMIT-PACKAGE §1. Bila Rovo tetap tidak tampil di demo
    site: screenshot persis + redeploy/reinstall (ROVO-1239), lalu
    laporkan; jangan klaim C7–C9.
-2. Host PRIVACY-SUPPORT publik → developer console Distribution →
-   Sharing → installation link Jira (+Confluence bila per-produk) →
-   uji install sebagai juri.
+2. Developer console Distribution (URL persis dari log deploy:
+   https://developer.atlassian.com/console/myapps/6e035bab-0c28-4d60-9cf9-9162d32966f1/manage/distribution)
+   → Edit → Sharing → company/department + support URL +
+   privacy URL (keduanya https://releaseready-privacy.vercel.app/) +
+   stores-personal-data No → Save → installation link Jira
+   (+Confluence bila per-produk) → uji install sebagai juri.
 3. Video publik <5:00 (C10) + Devpost submit ≤22 Des 20:00 WIB atas
    kata Anatha. Deadline resmi 23 Des 03:00 WIB.

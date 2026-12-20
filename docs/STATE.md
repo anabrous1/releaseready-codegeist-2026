@@ -1,5 +1,24 @@
 # Codegeist 2026 — lane state (updated 2026-12-20 09:33+ WIB)
 
+- **20 Dec ±09:54–10:05 WIB: Rovo route + production BERES via GHA.**
+  Diagnosis resmi: Cloud developer site tidak termasuk Rovo (Atlassian
+  staff); rute gratis tanpa kartu = Forge demo site. Run 50572763980:
+  `forge site provision` (RUNNING→background) + **deploy production
+  v2.0.0** + install production Jira+Confluence ke demo site
+  **one-atlas-i3a3h.atlassian.net** (seed gagal di run itu: host belum
+  terparse). Run 50573329456 hijau penuh: demo site active, expires
+  **2027-03-20**, seed REST persis REL-1 To Do Highest v2.4.0 /
+  REL-2 Done v2.3.1 / space ReleaseRea / page 2555905, install list
+  4 baris up-to-date (production demo + development releaseready).
+  Privacy/support publik: https://releaseready-privacy.vercel.app/
+  (HTTP 200 tanpa login; repo GitHub PRIVATE, tidak bisa jadi URL).
+  Sisa browser induk: enable agent di Rovo Chat demo site → capture
+  C7/C8/C9; developer console Distribution → Sharing → installation
+  link → uji juri; video C10; submit ≤22 Des 20:00 WIB.
+  SHOOT panel jujur 20 Des: Groq gpt-oss-120b 462 sekarang / 791
+  proyeksi bersih; Jarvis gpt-6.1-sol 620 / 865. Target 950–1000
+  BELUM terbukti; celah tunggal terbesar = bukti live Rovo/MCP/
+  write-back utuh. Detail: docs/ROVO-ROUTE-20261220.md.
 - **20 Dec pagi: deploy + install BERES v2.1.0** di
   releaseready.atlassian.net (Jira + Confluence), GHA run 50569869616 —
   **C6 proven-live**. C7 Rovo / C8 MCP / C9 write-back / C10 video =
