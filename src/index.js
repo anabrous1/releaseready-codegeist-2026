@@ -103,9 +103,11 @@ function gateConfig(p = {}) {
 }
 
 async function fetchDocsChecked(versionName) {
+  // CQL search endpoint (not deprecated); v1 /content/search returns
+  // HTTP 410 Gone on Cloud after the v1 content-API removal.
   const cql = `type = page AND text ~ "${versionName}" ORDER BY lastmodified DESC`;
   const res = await api.asUser().requestConfluence(
-    route`/wiki/rest/api/content/search?cql=${cql}&limit=10&expand=version`,
+    route`/wiki/rest/api/search?cql=${cql}&limit=10&expand=content.version`,
     { headers: { Accept: 'application/json' } },
   );
   if (!res.ok) return { docs: [], checked: false, truncated: false, status: res.status };
@@ -211,22 +213,38 @@ export async function draftReleaseNotes(payload) {
     preview: `Would create Confluence page "${draftPlan(p.versionName).title}" in space ${p.spaceKey}.` };
   if (!SPACE_KEY.test(p.spaceKey)) throw new Error('spaceKey contains unsupported characters');
   const { title } = draftPlan(p.versionName);
+  // Confluence Cloud REST v2 only: v1 POST /wiki/rest/api/content is
+  // deprecated/removed (HTTP 410, surfaced as 500 by the agent layer).
+  // v2 identifies spaces by numeric id, so resolve the key first.
+  const spaceRes = await api.asUser().requestConfluence(
+    route`/wiki/api/v2/spaces?keys=${p.spaceKey}`,
+    { headers: { Accept: 'application/json' } });
+  if (!spaceRes.ok) throw new Error(`Confluence space lookup failed (${spaceRes.status}): ${await errText(spaceRes)}`);
+  const spaceId = (await spaceRes.json()).results?.[0]?.id;
+  if (!spaceId) throw new Error(`Confluence space "${p.spaceKey}" not found`);
   // Idempotent: a second ask returns the existing draft instead of a duplicate.
-  const existing = await fetchDocs(title).catch(() => []);
+  const existingRes = await api.asUser().requestConfluence(
+    route`/wiki/api/v2/pages?space-id=${spaceId}&title=${title}&limit=5`,
+    { headers: { Accept: 'application/json' } });
+  if (!existingRes.ok) throw new Error(`Confluence page lookup failed (${existingRes.status}): ${await errText(existingRes)}`);
+  const existing = (await existingRes.json()).results ?? [];
   if (!draftPlan(p.versionName, existing.map((d) => d.title)).create) {
-    return { markdown, verdict: result.verdict, note: `Draft page "${title}" already exists — not duplicated.` };
+    return { markdown, verdict: result.verdict, pageId: existing[0]?.id,
+      note: `Draft page "${title}" already exists — not duplicated.` };
   }
-  const res = await api.asUser().requestConfluence(route`/wiki/rest/api/content`, {
+  const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
-      type: 'page', title, space: { key: p.spaceKey },
-      body: { storage: { value: mdToStorage(markdown), representation: 'storage' } },
+      spaceId, status: 'current', title,
+      body: { representation: 'storage', value: mdToStorage(markdown) },
     }),
   });
   if (!res.ok) throw new Error(`Confluence create failed (${res.status}): ${await errText(res)}`);
   const page = await res.json();
-  return { markdown, pageId: page.id, verdict: result.verdict };
+  return { markdown, pageId: page.id, verdict: result.verdict,
+    pageUrl: page._links?.webui && page._links?.base
+      ? `${String(page._links.base).replace(/\/$/, '')}${page._links.webui}` : null };
 }
 
 const adf = (text) => ({

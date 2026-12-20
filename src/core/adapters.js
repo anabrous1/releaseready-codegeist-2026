@@ -30,11 +30,13 @@ export function mapJiraIssue(issue = {}) {
   };
 }
 
-// Confluence content-search page -> docs fact. Page URL from _links when
-// present (base + webui); freshness from version.when, unknown = stale.
-export function mapConfluencePage(page = {}, nowMs = Date.now(), linksBase = null) {
-  const webui = page._links?.webui;
-  const base = linksBase ?? page._links?.base ?? null;
+// Confluence page -> docs fact. Accepts v2 page shape, v1 content shape,
+// and CQL-search wrapper shape ({content: {...}}). Freshness from
+// version.when (v1/search) or version.createdAt (v2); unknown = stale.
+export function mapConfluencePage(raw = {}, nowMs = Date.now(), linksBase = null) {
+  const page = raw.content ?? raw;
+  const webui = page._links?.webui ?? raw._links?.webui;
+  const base = linksBase ?? page._links?.base ?? raw._links?.base ?? null;
   let url = null;
   if (webui && base) {
     // Confluence _links.base already ends in /wiki and webui is /spaces/…,
@@ -47,8 +49,8 @@ export function mapConfluencePage(page = {}, nowMs = Date.now(), linksBase = nul
   }
   return {
     title: page.title ?? '(untitled page)',
-    updatedDaysAgo: page.version?.when
-      ? Math.max(0, Math.floor((nowMs - new Date(page.version.when).getTime()) / 86400000))
+    updatedDaysAgo: (page.version?.when ?? page.version?.createdAt)
+      ? Math.max(0, Math.floor((nowMs - new Date(page.version.when ?? page.version.createdAt).getTime()) / 86400000))
       : 999,
     url,
   };

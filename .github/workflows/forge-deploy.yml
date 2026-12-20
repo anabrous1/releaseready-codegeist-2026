@@ -13,6 +13,9 @@ name: Forge deploy ReleaseReady
 # Docs: developer.atlassian.com/platform/forge/provision-a-demo-development-site
 # Distribution sharing + installation link remain developer-console UI
 # steps after a production deploy (distribute-your-apps doc); no CLI verb.
+# Scope changes trigger a MAJOR version: any installation link generated
+# before that production deploy is invalid and must be regenerated in
+# Developer Console > Distribution AFTER the deploy + install upgrade.
 
 on:
   workflow_dispatch:
@@ -141,7 +144,7 @@ jobs:
 
       - name: Deploy (${{ inputs.environment }} environment)
         if: ${{ inputs.do_deploy }}
-        run: forge deploy --environment "${{ inputs.environment }}" --non-interactive
+        run: forge deploy --environment "${{ inputs.environment }}" --non-interactive --approve MAJOR_VERSION_RULE
 
       - name: Install / upgrade on named site (Jira + Confluence)
         if: ${{ inputs.do_install && inputs.target == 'site' }}

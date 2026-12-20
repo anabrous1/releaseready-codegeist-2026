@@ -362,6 +362,17 @@ test('raw Jira/Confluence REST shapes pipeline to a verdict offline', async () =
     _links: { webui: '/spaces/PHX/pages/1' } }, now, 'https://phx.atlassian.net/wiki');
   assert.equal(doc.updatedDaysAgo, 2);
   assert.equal(doc.url, 'https://phx.atlassian.net/wiki/spaces/PHX/pages/1');
+  // CQL-search wrapper shape + v2 page shape (v1 /content is 410 Gone).
+  const wrapped = mapConfluencePage({ content: { title: 'v2.4 notes',
+    version: { when: '2026-12-19T00:00:00Z' },
+    _links: { webui: '/spaces/PHX/pages/2' } } }, now, 'https://phx.atlassian.net/wiki');
+  assert.equal(wrapped.title, 'v2.4 notes');
+  assert.equal(wrapped.updatedDaysAgo, 1);
+  const v2 = mapConfluencePage({ title: 'v2.4 notes',
+    version: { createdAt: '2026-12-17T00:00:00Z' },
+    _links: { webui: '/spaces/PHX/pages/3', base: 'https://phx.atlassian.net/wiki' } }, now);
+  assert.equal(v2.updatedDaysAgo, 3);
+  assert.equal(v2.url, 'https://phx.atlassian.net/wiki/spaces/PHX/pages/3');
   const r = evaluateRelease({ release: 'v2.4', today: '2026-12-20',
     issues: [issue], incidents: [], docs: [doc] });
   assert.equal(r.verdict, 'DO NOT SHIP');

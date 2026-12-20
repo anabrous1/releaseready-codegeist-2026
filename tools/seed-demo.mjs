@@ -115,27 +115,30 @@ if (rel2 && !existingShip) {
   } else console.log(`SEED ${rel2} already Done or no Done transition available`);
 }
 
-// Confluence space + demo summary page.
-let space = await call('GET', '/wiki/rest/api/space/ReleaseRea');
-if (space.ok) log('space ReleaseRea exists', space);
+// Confluence space + demo summary page (REST v2; v1 /content is 410 Gone).
+let space = await call('GET', '/wiki/api/v2/spaces?keys=ReleaseRea');
+let spaceId = space.json?.results?.[0]?.id;
+if (spaceId) log('space ReleaseRea exists', space, `spaceId=${spaceId}`);
 else {
-  space = await call('POST', '/wiki/rest/api/space', { key: 'ReleaseRea', name: 'ReleaseReady' });
-  log('space ReleaseRea create', space);
-  if (!space.ok) hardFail = true;
+  space = await call('POST', '/wiki/api/v2/spaces', { key: 'ReleaseRea', name: 'ReleaseReady' });
+  spaceId = space.json?.id;
+  log('space ReleaseRea create', space, spaceId ? `spaceId=${spaceId}` : '');
+  if (!space.ok || !spaceId) hardFail = true;
 }
 const pageTitle = 'ReleaseReady demo summary';
-const cql = encodeURIComponent(`type = page AND space = ReleaseRea AND title = "${pageTitle}"`);
-const foundPage = await call('GET', `/wiki/rest/api/content/search?cql=${cql}&limit=5`);
+const foundPage = spaceId
+  ? await call('GET', `/wiki/api/v2/pages?space-id=${spaceId}&title=${encodeURIComponent(pageTitle)}&limit=5`)
+  : { status: 0, ok: false, json: null, text: 'no spaceId' };
 log('demo summary search', foundPage, `results=${foundPage.json?.results?.length ?? 0}`);
-if (!(foundPage.json?.results?.length)) {
-  const r = await call('POST', '/wiki/rest/api/content', {
-    type: 'page', title: pageTitle, space: { key: 'ReleaseRea' },
-    body: { storage: { representation: 'storage', value:
+if (spaceId && !(foundPage.json?.results?.length)) {
+  const r = await call('POST', '/wiki/api/v2/pages', {
+    spaceId, status: 'current', title: pageTitle,
+    body: { representation: 'storage', value:
       '<h1>ReleaseReady demo summary</h1>' +
       '<p>Release v2.4.0 is blocked by an open Highest-priority issue in project REL; ' +
       'the gate verdict must be DO NOT SHIP until it is fixed.</p>' +
       '<p>Release v2.3.1 scope is complete; the gate verdict for v2.3.1 must be SHIP.</p>' +
-      '<p>Runbook: ask ReleaseReady in Rovo chat for project REL and the version name.</p>' } },
+      '<p>Runbook: ask ReleaseReady in Rovo chat for project REL and the version name.</p>' },
   });
   log('demo summary create', r, r.json?.id ? `pageId=${r.json.id}` : '');
   if (!r.ok) hardFail = true;
