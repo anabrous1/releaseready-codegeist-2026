@@ -39,6 +39,10 @@ on:
         description: "Seed REL-1/REL-2 + ReleaseRea space on the demo site via REST"
         type: boolean
         default: false
+      do_deploy:
+        description: "Deploy before install (false = reveal/seed/proof only)"
+        type: boolean
+        default: true
       do_install:
         description: "Install/upgrade on Jira + Confluence after deploy"
         type: boolean
@@ -136,6 +140,7 @@ jobs:
         run: forge lint --non-interactive
 
       - name: Deploy (${{ inputs.environment }} environment)
+        if: ${{ inputs.do_deploy }}
         run: forge deploy --environment "${{ inputs.environment }}" --non-interactive
 
       - name: Install / upgrade on named site (Jira + Confluence)
@@ -162,11 +167,18 @@ jobs:
         if: ${{ inputs.seed_demo }}
         run: |
           if [ -z "$DEMO_HOST" ]; then
-            echo "::error::seed requested but DEMO_HOST unknown (provision output had no host)"
+            echo "DEMO_HOST not parsed earlier; re-running provision to reveal active demo site"
+            OUT="$(timeout 300 forge site provision 2>&1)" || true
+            echo "$OUT"
+            DEMO_HOST="$(printf '%s' "$OUT" | grep -Eo '[a-z0-9][a-z0-9-]*\.atlassian\.net' | head -1)"
+          fi
+          if [ -z "$DEMO_HOST" ]; then
+            echo "::error::seed requested but demo host still unknown"
             exit 1
           fi
+          echo "seeding $DEMO_HOST"
           SEED_SITE="$DEMO_HOST" node tools/seed-demo.mjs
 
       - name: Proof - installation list
-        if: ${{ inputs.do_install }}
+        if: ${{ always() && inputs.do_install }}
         run: forge install list --non-interactive || forge install list
