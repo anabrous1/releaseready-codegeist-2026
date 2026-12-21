@@ -88,7 +88,7 @@ gate score is a deduction score, not a probability.
 | Forge deploy + install (v2.1.0, Jira + Confluence, releaseready.atlassian.net) | yes | n/a | **yes — GHA run 50569869616 (C6 proven-live)** |
 | Rovo round-trip + write-back | yes | n/a | **yes (C7+C9 proven-live, docs/CAPTURE-EVIDENCE-20261220.md)** |
 | Demo video public 2:00 | yes | n/a | **yes — https://youtu.be/9veQDARE9qY (C10 proven-live, evidence deck from live capture)** |
-| MCP-surface invocation | yes | n/a | **not yet — C8 live-pending** |
+| MCP-surface invocation | yes | n/a | **yes — OAuth initialize 200 + tools/list 200 (4 tools) + tools/call `evaluate-release` REL v2.4.0 → DO NOT SHIP 30/100, receipt RR-3999e6c7, `proven: true` (C8 proven-live, `docs/C8-MCP-OAUTH-EVIDENCE.json`)** |
 
 One command reproduces the offline proof (tests + three labelled
 synthetic cases: veto / evidence missing / clear):
@@ -102,17 +102,18 @@ npm test          # Node >= 22, zero dependencies to install
 npm run evidence  # tests + evidence bundle with verification ledger
 ```
 
-## Status and remaining path (20 Dec 2026)
+## Status (as of 22 Dec 2026)
 
 Production v3.0.0 live on demo site one-atlas-i3a3h.atlassian.net
 (Jira + Confluence, expires 2027-03-20); installation link generated
-after v3 and tested valid. Claims C1–C7 + C9 + C10 proven (10/10), C8 MCP-surface invocation
-live-pending — see `docs/EVIDENCE-LEDGER.md` +
-`docs/CAPTURE-EVIDENCE-20261220.md` + `docs/VIDEO-EVIDENCE-20261220.md`.
+after v3 and tested valid. Claims C1–C10 proven (10/10), including C8
+MCP-surface invocation proven live over OAuth on 21 Dec 2026
+(`docs/C8-MCP-OAUTH-EVIDENCE.json`, `proven: true`) — see
+`docs/EVIDENCE-LEDGER.md` + `docs/CAPTURE-EVIDENCE-20261220.md` +
+`docs/VIDEO-EVIDENCE-20261220.md`.
 Demo video: https://youtu.be/9veQDARE9qY (2:00, public).
-Remaining before submit (internal 22 Dec 20:00 WIB, deadline 23 Dec
-03:00 WIB): optional C8 capture, paste Devpost fields, submit on
-entrant's word.
+Submitted on Devpost: https://devpost.com/software/releaseready-osn849
+(submission 1356407); the edit window closes 23 Dec 2026, 03:00 WIB.
 
 ## Hard facts (verified against official rules, 2026-12-15)
 
