@@ -46,7 +46,7 @@ goal only if the core is live and stable first — not claimed until proven.
 ## Layout
 
 ```
-manifest.yml            Forge manifest (deployed v2.1.0) (rovo:agent + rovo:mcp + 6 actions)
+manifest.yml            Forge manifest (production v3.0.0) (rovo:agent + rovo:mcp + 6 actions)
 src/index.js            Forge action handlers (thin Jira/Confluence adapters)
 src/core/gates.js       Deterministic gate engine (pure, offline-tested)
 src/core/releaseNotes.js Release-notes draft builder (pure)
@@ -85,7 +85,7 @@ gate score is a deduction score, not a probability.
 | 7-gate verdict, UNKNOWN semantics, simulator, receipt | yes | yes (39 tests) | **yes — DO NOT SHIP 30/100, receipt RR-3999e6c7 (C7 proven-live)** |
 | Raw REST-shape adapters | yes | yes | yes (C7 capture) |
 | Write contract: no confirmation = zero writes, idempotent | yes | yes | **yes — REL-3/4/5 + Confluence page 2490707, repeat=no duplicates (C9 proven-live)** |
-| Forge deploy + install (v2.1.0, Jira + Confluence, releaseready.atlassian.net) | yes | n/a | **yes — GHA run 50569869616 (C6 proven-live)** |
+| Forge deploy + install (production v3.0.0, Jira + Confluence, one-atlas-i3a3h.atlassian.net) | yes | n/a | **yes — production v3.0.0 upgrade run 50576397410, Version 3 Up-to-date (C6 proven-live)** |
 | Rovo round-trip + write-back | yes | n/a | **yes (C7+C9 proven-live, docs/CAPTURE-EVIDENCE-20261220.md)** |
 | Demo video public 2:00 | yes | n/a | **yes — https://youtu.be/9veQDARE9qY (C10 proven-live, evidence deck from live capture)** |
 | MCP-surface invocation | yes | n/a | **yes — OAuth initialize 200 + tools/list 200 (4 tools) + tools/call `evaluate-release` REL v2.4.0 → DO NOT SHIP 30/100, receipt RR-3999e6c7, `proven: true` (C8 proven-live, `docs/C8-MCP-OAUTH-EVIDENCE.json`)** |

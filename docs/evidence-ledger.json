@@ -5,8 +5,8 @@
     "pass": 39,
     "fail": 0
   },
-  "frozenContentHash": "9c0f115a0ca311388a6f0c505db40eb986e0a0b801620929f6637b62e4743c65",
-  "headHash": "171d20def9ee61133f1bfebaf55daf78dbde0c4c69cbcd712a1d1df767711cbb",
+  "frozenContentHash": "428a88e2131d80e31f63491059807229d474a9970be9427434f97af92998a333",
+  "headHash": "304a9c1aba05d36f460beb0bf75ad9b9d17d139c7ecf6a6f52088481e606e438",
   "claims": [
     {
       "id": "C1",
@@ -67,15 +67,15 @@
     },
     {
       "id": "C6",
-      "text": "Forge deploy+install on releaseready.atlassian.net (GHA run 50569869616, v2.1.0, Jira+Confluence)",
+      "text": "Forge deploy+install production v3.0.0 on one-atlas-i3a3h.atlassian.net (upgrade run 50576397410, Jira+Confluence)",
       "status": "proven-live",
       "evidence": [
         "manifest.yml",
         "docs/CAPTURE-SUBMIT-PACKAGE-20261220.md"
       ],
-      "evidenceHash": "3cd9bbb88bebecf707f3dcc00a50b47c1715fafdf413089d1739983ba5cfc3d4",
+      "evidenceHash": "efe3c5b5917051aab484142c8502093a1a11171abf81c5d9e99f14445d06ab0f",
       "prevHash": "48798abb02f532de9462854889b0f1c36bdc102090d7382192bab6e50b7e3a27",
-      "hash": "8b7c685eb5b548ac9c33e53e5f2067a9c3f9d9183454399f1d698df387343125"
+      "hash": "7803aad204f1e171e89af5585c14a85faf07d9178a5dee6d2d4753cef855eb88"
     },
     {
       "id": "C7",
@@ -85,9 +85,9 @@
         "manifest.yml",
         "docs/CAPTURE-EVIDENCE-20261220.md"
       ],
-      "evidenceHash": "c3d7159f1142634b20c8eb65c0f2d2a7b7003e40fba35935a2df5948c21fe63c",
-      "prevHash": "8b7c685eb5b548ac9c33e53e5f2067a9c3f9d9183454399f1d698df387343125",
-      "hash": "9007300e57fe0e503db5c0a7f0be9f0924b84fa105bf7d3c6fa47848df12c6dd"
+      "evidenceHash": "dc680b077a1bef5f90a6e416499a0e08f3f8e900c9cfb10704988768c713fded",
+      "prevHash": "7803aad204f1e171e89af5585c14a85faf07d9178a5dee6d2d4753cef855eb88",
+      "hash": "dd7d3c69ac99f047976e7fb148b926462fc9b25f64949560985cb33d9facbe92"
     },
     {
       "id": "C8",
@@ -97,9 +97,9 @@
         "manifest.yml",
         "docs/C8-MCP-OAUTH-EVIDENCE.json"
       ],
-      "evidenceHash": "fd47e06d49de8aa3af434d17c5eb0b5ab488e1a7b9b11c1c7244cb8d9e39481d",
-      "prevHash": "9007300e57fe0e503db5c0a7f0be9f0924b84fa105bf7d3c6fa47848df12c6dd",
-      "hash": "f0408922e702185912e5e9137f5a384f611a645f58b54d06a0d0b5edb81c553d"
+      "evidenceHash": "20dacd48720ff964069dde9f51e7a44e0a73d0380dbd3ff1d422b49dce99f7a1",
+      "prevHash": "dd7d3c69ac99f047976e7fb148b926462fc9b25f64949560985cb33d9facbe92",
+      "hash": "1e6ae724dc53bd071e975e982d475b7a6b3d4f65b4b34beaf20e7d9377b53df0"
     },
     {
       "id": "C9",
@@ -110,8 +110,8 @@
         "docs/CAPTURE-EVIDENCE-20261220.md"
       ],
       "evidenceHash": "56403abece216dda6ea64f9701a14865e10bce182503bea83df5f19b439fc413",
-      "prevHash": "f0408922e702185912e5e9137f5a384f611a645f58b54d06a0d0b5edb81c553d",
-      "hash": "2fb9c94e250208ffcf7d602bb9318239e58010fb3577b8a5430d033ed4a3de59"
+      "prevHash": "1e6ae724dc53bd071e975e982d475b7a6b3d4f65b4b34beaf20e7d9377b53df0",
+      "hash": "516c8df474f6580c9434af707d44fa0ba46880f29fe7a03d005b4290b4440093"
     },
     {
       "id": "C10",
@@ -122,8 +122,8 @@
         "docs/CAPTURE-EVIDENCE-20261220.md"
       ],
       "evidenceHash": "e73a5212c4773cf0f769d78267665969ff0c0e0b737e21d57f54d34686317618",
-      "prevHash": "2fb9c94e250208ffcf7d602bb9318239e58010fb3577b8a5430d033ed4a3de59",
-      "hash": "171d20def9ee61133f1bfebaf55daf78dbde0c4c69cbcd712a1d1df767711cbb"
+      "prevHash": "516c8df474f6580c9434af707d44fa0ba46880f29fe7a03d005b4290b4440093",
+      "hash": "304a9c1aba05d36f460beb0bf75ad9b9d17d139c7ecf6a6f52088481e606e438"
     }
   ]
 }

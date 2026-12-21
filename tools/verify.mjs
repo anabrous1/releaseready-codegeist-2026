@@ -29,7 +29,7 @@ export const CLAIMS = [
   ['C3','Simulator minimum-path + fastest-path ladder','proven-offline',['src/core/gates.js']],
   ['C4','Write contract: no confirmation = zero writes, idempotent','proven-offline',['src/core/writeContract.js']],
   ['C5','Raw Jira/Confluence shape adapters','proven-offline',['src/core/adapters.js']],
-  ['C6','Forge deploy+install on releaseready.atlassian.net (GHA run 50569869616, v2.1.0, Jira+Confluence)','proven-live',['manifest.yml','docs/CAPTURE-SUBMIT-PACKAGE-20261220.md']],
+  ['C6','Forge deploy+install production v3.0.0 on one-atlas-i3a3h.atlassian.net (upgrade run 50576397410, Jira+Confluence)','proven-live',['manifest.yml','docs/CAPTURE-SUBMIT-PACKAGE-20261220.md']],
   ['C7','Rovo agent round-trip live demo site: DO NOT SHIP 30/100 receipt RR-3999e6c7, simulator 60/100, docs search','proven-live',['manifest.yml','docs/CAPTURE-EVIDENCE-20261220.md']],
   ['C8','MCP tool invocation live over OAuth: initialize+tools/list (4 tools)+tools/call evaluate-release REL v2.4.0 DO NOT SHIP 30 receipt RR-3999e6c7','proven-live',['manifest.yml','docs/C8-MCP-OAUTH-EVIDENCE.json']],
   ['C9','Write-back live: Jira REL-3/4/5 + Confluence page 2490707, preview=zero-write, repeat=no duplicates','proven-live',['src/index.js','docs/CAPTURE-EVIDENCE-20261220.md']],
@@ -76,10 +76,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     claims.map(c=>`| ${c.id} | ${c.text} | ${c.status} | ${c.evidence.join(', ')} | \`${c.hash.slice(0,16)}…\` |`).join('\n')+
     `\n\nLive-pending claims are NOT proven until deploy/video evidence replaces them; `+
     `status flips only with a new hash-chained entry, never by editing history.\n\n`+
-    `## Deploy + video path (ready to fire)\n1. DONE 20 Des: register → lint → deploy → install releaseready.atlassian.net (run 50569869616)\n`+
+    `## Deploy + video path (completed)\n1. DONE 20 Des: register → lint → deploy production v3.0.0 → install one-atlas-i3a3h.atlassian.net (upgrade run 50576397410)\n`+
     `2. DONE 20 Des: Rovo round-trip (C7) + confirmed write-back Jira/Confluence idempotent (C9) + installation link valid; C8 MCP invocation proven-live 21 Des (OAuth tools/call, docs/C8-MCP-OAUTH-EVIDENCE.json)\n`+
     `3. DONE 20 Des: video public 2:00 https://youtu.be/9veQDARE9qY flips C10 (evidence deck from live capture, honestly labelled, not a screen recording)\n`+
-    `4. Submit ≤22 Des 20:00 WIB atas kata Anatha, deadline 23 Des 03:00 WIB; C8 proven 10/10\n`;
+    `4. DONE: submitted Devpost 1356407, claims C1-C10 proven 10/10 live-pending 0; edit window closes 23 Des 03:00 WIB\n`;
   writeFileSync(join(root,'docs/EVIDENCE-LEDGER.md'), md);
   console.log(`LEDGER head=${ledger.headHash} frozen=${frozenHash} claims=${claims.length} proven=${claims.filter(c=>c.status.startsWith('proven')).length} live-pending=${claims.filter(c=>c.status==='live-pending').length}`);
 }

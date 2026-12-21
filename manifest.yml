@@ -1,4 +1,4 @@
-# ReleaseReady — Forge manifest (DEPLOYED v2.1.0, 20 Dec 2026)
+# ReleaseReady — Forge manifest (production v3.0.0, demo one-atlas-i3a3h.atlassian.net)
 # app.id below is the real registered app; deployed + installed on
 # releaseready.atlassian.net (Jira + Confluence), GHA run 50569869616.
 # Header aligned 20 Dec 2026; comment-only change, no module/scope change.

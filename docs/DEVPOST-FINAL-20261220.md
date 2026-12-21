@@ -1,16 +1,18 @@
 # ReleaseReady — Devpost fields final + installation-link plan (20 Des 2026)
 
-Status bukti 20 Des ±11:02 WIB: **C1–C7 + C9 + C10 proven (10/10)** —
+Status bukti diperbarui 22 Des 2026: **C1–C10 proven (10/10)** —
 production v3 demo one-atlas-i3a3h, Rovo DO NOT SHIP 30/100 receipt
 RR-3999e6c7, write-back REL-3/4/5 + Confluence page 2490707 idempotent,
 installation link regenerated sesudah v3 + teruji valid (full link di
 tangan induk / re-copy Distribution page menit submit, jangan
 regenerate sesudah masuk Devpost). Video publik 2:00
 https://youtu.be/9veQDARE9qY (C10 proven-live; evidence deck dari
-capture live, berlabel jujur, bukan screen recording). C8 MCP-surface =
-live-pending jujur satu-satunya. Bukti: docs/CAPTURE-EVIDENCE-20261220.md
-+ docs/VIDEO-EVIDENCE-20261220.md.
-Verify 39/39, ledger head 3b14799d…, proven 9 live-pending 1.
+capture live, berlabel jujur, bukan screen recording). C8 MCP-surface
+proven-live 21 Des 06:46 WIB (OAuth initialize/tools/list/tools/call,
+docs/C8-MCP-OAUTH-EVIDENCE.json, proven:true). Bukti:
+docs/CAPTURE-EVIDENCE-20261220.md + docs/VIDEO-EVIDENCE-20261220.md.
+Verify 39/39, claims 10/10 proven, live-pending 0 (ledger head
+terbaru di docs/EVIDENCE-LEDGER.md hasil npm run verify).
 Deadline 23 Des 03:00 WIB; submit internal 22 Des 20:00 WIB.
 Pot: juara kategori $15.000 ≈ Rp276.000.000; maks +bonus $16.500 ≈
 Rp303.600.000 (kurs Rp18.400/$).
@@ -87,6 +89,6 @@ terfile (kriteria flip: CAPTURE-SUBMIT-PACKAGE §1.7).
 - [x] Deploy production v3 + Distribution Sharing + link valid teruji
 - [x] Privacy/support publik https://releaseready-privacy.vercel.app/
 - [ ] Uji install link di site segar non-owner (gap bernama, bila bisa)
-- [ ] Capture C8 MCP-surface (Rovo Studio/custom agent) — opsional bonus
-- [x] Video publik 2:00 https://youtu.be/9veQDARE9qY → C10 flip → verify 39/39 proven 10/10
-- [ ] Paste fields §2 + draft + full installation link; submit ≤22 Des 20:00 WIB atas kata Anatha
+- [x] Capture C8 MCP-surface proven-live 21 Des (OAuth, evidence JSON)
+- [x] Video publik 2:00 https://youtu.be/9veQDARE9qY → C10 proven-live
+- [x] Submitted Devpost 1356407; edit window s.d. 23 Des 03:00 WIB

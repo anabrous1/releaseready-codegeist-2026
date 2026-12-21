@@ -1,17 +1,19 @@
-# Codegeist 2026 — lane state (updated 2026-12-21 ±04:54 WIB)
+# Codegeist 2026 — lane state (updated 2026-12-22 ±01:00 WIB)
 
-- **21 Des ±04:54 WIB: SUBMITTED + C8 paket siap, belum terbukti.**
+- **22 Des ±01:00 WIB: SUBMITTED, C8 MCP PROVEN, claims 10/10.**
   ReleaseReady SUBMITTED Devpost 1356407
-  https://devpost.com/software/releaseready-osn849 (per konteks induk
-  21 Des; edit s.d. **23 Des 03:00 WIB**). Maks $16.500 ≈
-  Rp303.600.000, bonus MCP $1.500 ≈ Rp27.600.000. C8 tetap
-  live-pending jujur (proven 10/10, verify 39/39 ulang 21 Des, ledger
-  head 3b14799d…, frozen baru 3ed21633… sesudah perbaikan script).
-  Rute API-token Basic tertutup bukti; paket browser:
-  docs/C8-MCP-PROBE-20261221.md §Update ±04:54 (admin Enable tools →
-  script OAuth PKCE di VM → consent browser VM → evidence JSON →
-  edit Devpost HANYA bila proven=true). Dry-run ulang 21 Des: DCR
-  HTTP 201. Nol edit Devpost, nol klaim C8 dinaikkan pass ini.
+  https://devpost.com/software/releaseready-osn849, edit s.d.
+  **23 Des 03:00 WIB**. Production v3.0.0 demo
+  one-atlas-i3a3h.atlassian.net (expires 2027-03-20). C8 MCP-surface
+  proven-live 21 Des 06:46 WIB: OAuth initialize 200, tools/list 200
+  (4 tools), tools/call evaluate-release REL v2.4.0 DO NOT SHIP 30/100
+  receipt RR-3999e6c7, docs/C8-MCP-OAUTH-EVIDENCE.json proven:true.
+  Claims C1–C10 proven (10/10), live-pending 0, verify 39/39
+  (ledger head terbaru di docs/EVIDENCE-LEDGER.md). README repo publik
+  selaras C8 proven 10/10 + production v3.0.0. Maks $16.500 ≈
+  Rp303.600.000 (kategori $15.000 ≈ Rp276.000.000 + bonus $1.500 ≈
+  Rp27.600.000), kas Rp0 pipeline. Sisa: baca ulang Devpost publik
+  sebelum edit tutup 23 Des 03:00 WIB, lalu tunggu penjurian.
 
 
 - **20 Dec 11:02 WIB: C10 video PROVEN, proven 10/10.** Video publik

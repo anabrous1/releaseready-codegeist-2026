@@ -61,10 +61,12 @@ degrades to an honest "no data" gate instead of failing.
 Implemented + offline-tested (39 tests, `npm run verify` reproduces the
 hash-anchored evidence ledger): gate engine, UNKNOWN/truncation honesty,
 simulator, raw-shape adapters, write contract. Live-verified on a real
-Atlassian site: Forge deploy + install v2.1.0 on
-releaseready.atlassian.net (Jira + Confluence). Rovo round-trip, MCP
-invocation, confirmed write-back, and the demo video are captured
-separately and claimed only with their filed artifacts.
+Atlassian site: Forge deploy + install production v3.0.0 on
+one-atlas-i3a3h.atlassian.net (Jira + Confluence). Rovo round-trip,
+MCP invocation proven live over OAuth on 21 Dec 2026
+(docs/C8-MCP-OAUTH-EVIDENCE.json), confirmed write-back, and the demo
+video are captured separately; claims C1-C10 proven (10/10),
+live-pending 0.
 
 ## Judge setup instructions
 
