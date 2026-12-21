@@ -1,0 +1,271 @@
+{
+  "capturedAt": "2026-12-20T23:46:20.649Z",
+  "endpoint": "https://mcp.atlassian.com/forge/6e035bab-0c28-4d60-9cf9-9162d32966f1",
+  "proven": true,
+  "initialize": {
+    "status": 200,
+    "traceId": "670e644b1c6a4f94b2c27e98d7cfd032",
+    "serverInfo": {
+      "name": "integrations-service",
+      "version": "1.0"
+    }
+  },
+  "toolsList": {
+    "status": 200,
+    "traceId": "7dd9f9ea8fc34f879a7d7cd426a6b986",
+    "tools": [
+      {
+        "name": "get-release-scope",
+        "inputKeys": [
+          "projectKey",
+          "versionName"
+        ]
+      },
+      {
+        "name": "evaluate-release",
+        "inputKeys": [
+          "maxUnfinishedPercent",
+          "projectKey",
+          "staleDocDays",
+          "versionName"
+        ]
+      },
+      {
+        "name": "simulate-release",
+        "inputKeys": [
+          "assumeFixed",
+          "maxUnfinishedPercent",
+          "projectKey",
+          "staleDocDays",
+          "versionName"
+        ]
+      },
+      {
+        "name": "search-release-docs",
+        "inputKeys": [
+          "versionName"
+        ]
+      }
+    ]
+  },
+  "toolsCall": {
+    "status": 200,
+    "traceId": "29c123c1aa4648b08ffcf532e9fb5fb3",
+    "tool": "evaluate-release",
+    "arguments": {
+      "projectKey": "REL",
+      "versionName": "v2.4.0"
+    },
+    "result": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"release\":\"v2.4.0\",\"receiptId\":\"RR-3999e6c7\",\"minimumPath\":{\"toLeaveDoNotShip\":[\"blockers\",\"completion\"],\"projectedAfterVetoes\":95,\"toShip\":[\"blockers\",\"completion\",\"dev\"],\"projectedAfterAll\":100},\"scenarios\":[{\"label\":\"Now\",\"verdict\":\"DO NOT SHIP\",\"score\":30},{\"label\":\"Fix veto gate(s): blockers + completion\",\"verdict\":\"SHIP WITH RISKS\",\"score\":95},{\"label\":\"Fix all 3 non-green gate(s)\",\"verdict\":\"SHIP\",\"score\":100}],\"decision\":{\"headline\":\"Do not ship — veto gate(s): open blockers + completion.\",\"why\":\"Completion (FAIL, -35 pts): 1/1 issues still open (100%, limit 20%).\",\"nextAction\":\"Finish or de-scope the 1 open issue(s), starting with the highest priority.\",\"confidence\":\"Medium\"},\"sources\":[{\"label\":\"REL-1 — Payment gateway timeout blocks v2.4.0 checkout\",\"url\":\"https://api.atlassian.com/browse/REL-1\",\"gate\":\"blockers\"},{\"label\":\"Release notes — v2.4.0 (draft)\",\"url\":\"https://one-atlas-i3a3h.atlassian.net/wiki/spaces/ReleaseRea/pages/2490707/Release+notes+v2.4.0+draft\",\"gate\":\"docs\"},{\"label\":\"ReleaseReady demo summary\",\"url\":\"https://one-atlas-i3a3h.atlassian.net/wiki/spaces/ReleaseRea/pages/2555905/ReleaseReady+demo+summary\",\"gate\":\"docs\"}],\"audit\":[{\"source\":\"Jira fixVersion scope search\",\"status\":\"HTTP 200\",\"detail\":\"1 issue(s)\"},{\"source\":\"Dev status (PRs/builds)\",\"status\":\"no linked data\",\"detail\":\"sampled 1/1 issue(s), 0 with dev data\"},{\"source\":\"Jira incident search\",\"status\":\"HTTP 200\",\"detail\":\"0 open incident(s)\"},{\"source\":\"Confluence docs search\",\"status\":\"HTTP 200\",\"detail\":\"2 page(s)\"}],\"verdict\":\"DO NOT SHIP\",\"score\":30,\"gates\":[{\"id\":\"scope\",\"title\":\"Release scope\",\"status\":\"PASS\",\"evidence\":\"1 issue(s) in scope, 0 done.\",\"deduction\":0},{\"id\":\"blockers\",\"title\":\"Open blockers\",\"status\":\"FAIL\",\"evidence\":\"Open blockers: REL-1 (Highest).\",\"deduction\":30,\"action\":\"Resolve or explicitly de-scope REL-1 before shipping.\"},{\"id\":\"completion\",\"title\":\"Completion\",\"status\":\"FAIL\",\"evidence\":\"1/1 issues still open (100%, limit 20%).\",\"deduction\":35,\"action\":\"Finish or de-scope the 1 open issue(s), starting with the highest priority.\"},{\"id\":\"hygiene\",\"title\":\"Ownership & dates\",\"status\":\"PASS\",\"evidence\":\"Every open issue has an owner and is not overdue.\",\"deduction\":0},{\"id\":\"dev\",\"title\":\"Dev status\",\"status\":\"UNKNOWN\",\"evidence\":\"No linked dev data (PRs/builds) found — connect Bitbucket/GitHub to enable this gate.\",\"deduction\":5,\"action\":\"Connect Bitbucket/GitHub dev info, or accept SHIP WITH RISKS with this gate UNKNOWN.\"},{\"id\":\"incidents\",\"title\":\"Incidents\",\"status\":\"PASS\",\"evidence\":\"No open incidents in this project (same-project check only, not org-wide clearance).\",\"deduction\":0},{\"id\":\"docs\",\"title\":\"Release docs\",\"status\":\"PASS\",\"evidence\":\"2 doc(s) updated within 14 days. Found: release notes.\",\"deduction\":0}],\"fixPlan\":[{\"gate\":\"completion\",\"title\":\"Completion\",\"status\":\"FAIL\",\"pointsRecoverable\":35,\"projectedScoreAfter\":65,\"detail\":\"1/1 issues still open (100%, limit 20%).\",\"action\":\"Finish or de-scope the 1 open issue(s), starting with the highest priority.\"},{\"gate\":\"blockers\",\"title\":\"Open blockers\",\"status\":\"FAIL\",\"pointsRecoverable\":30,\"projectedScoreAfter\":95,\"detail\":\"Open blockers: REL-1 (Highest).\",\"action\":\"Resolve or explicitly de-scope REL-1 before shipping.\"},{\"gate\":\"dev\",\"title\":\"Dev status\",\"status\":\"UNKNOWN\",\"pointsRecoverable\":5,\"projectedScoreAfter\":100,\"detail\":\"No linked dev data (PRs/builds) found — connect Bitbucket/GitHub to enable this gate.\",\"action\":\"Connect Bitbucket/GitHub dev info, or accept SHIP WITH RISKS with this gate UNKNOWN.\"}],\"dataCoverage\":{\"percent\":75,\"missing\":[\"dev status (no linked PRs/builds)\"]},\"checklist\":[{\"gate\":\"blockers\",\"title\":\"Fix gate: Open blockers\",\"detail\":\"Open blockers: REL-1 (Highest).\",\"action\":\"Resolve or explicitly de-scope REL-1 before shipping.\",\"pointsRecoverable\":30},{\"gate\":\"completion\",\"title\":\"Fix gate: Completion\",\"detail\":\"1/1 issues still open (100%, limit 20%).\",\"action\":\"Finish or de-scope the 1 open issue(s), starting with the highest priority.\",\"pointsRecoverable\":35},{\"gate\":\"dev\",\"title\":\"Fix gate: Dev status\",\"detail\":\"No linked dev data (PRs/builds) found — connect Bitbucket/GitHub to enable this gate.\",\"action\":\"Connect Bitbucket/GitHub dev info, or accept SHIP WITH RISKS with this gate UNKNOWN.\",\"pointsRecoverable\":5}],\"markdown\":\"## 🔴 ReleaseReady verdict — v2.4.0: **DO NOT SHIP** (gate score 30/100, not a probability)\\n\\nFirst screen: 2 veto gate(s) · 1 UNKNOWN (missing evidence) · confidence Medium · next: Finish or de-scope the 1 open issue(s), starting with the highest priority.\\n\\n**Decision:** Do not ship — veto gate(s): open blockers + completion.\\n**Why:** Completion (FAIL, -35 pts): 1/1 issues still open (100%, limit 20%).\\n**Next action:** Finish or de-scope the 1 open issue(s), starting with the highest priority.\\n\\nScore ███░░░░░░░ 30/100 · ⛔ 2 FAIL · ❔ 1 UNKNOWN · ✅ 4 PASS · confidence Medium · evidence receipt RR-3999e6c7 (same evidence, same receipt)\\n\\n| Gate | Status | Points lost | Evidence |\\n|---|---|---|---|\\n| Release scope (scope) | ✅ PASS | 0 | 1 issue(s) in scope, 0 done. |\\n| Open blockers (blockers) | ⛔ FAIL | -30 | Open blockers: REL-1 (Highest). |\\n| Completion (completion) | ⛔ FAIL | -35 | 1/1 issues still open (100%, limit 20%). |\\n| Ownership & dates (hygiene) | ✅ PASS | 0 | Every open issue has an owner and is not overdue. |\\n| Dev status (dev) | ❔ UNKNOWN | -5 | No linked dev data (PRs/builds) found — connect Bitbucket/GitHub to enable this gate. |\\n| Incidents (incidents) | ✅ PASS | 0 | No open incidents in this project (same-project check only, not org-wide clearance). |\\n| Release docs (docs) | ✅ PASS | 0 | 2 doc(s) updated within 14 days. Found: release notes. |\\n\\n**Scenario ladder:** Now → DO NOT SHIP 30/100 · Fix veto gate(s): blockers + completion → SHIP WITH RISKS 95/100 · Fix all 3 non-green gate(s) → SHIP 100/100.\\n\\nMinimum path out of DO NOT SHIP: fix blockers + completion (the veto gate(s)) → projected 95/100; SHIP needs all 3 non-green gate(s) → 100/100.\\n\\nDirect actions — evidence sources:\\n- [REL-1 — Payment gateway timeout blocks v2.4.0 checkout](https://api.atlassian.com/browse/REL-1) (blockers)\\n- [Release notes — v2.4.0 (draft)](https://one-atlas-i3a3h.atlassian.net/wiki/spaces/ReleaseRea/pages/2490707/Release+notes+v2.4.0+draft) (docs)\\n- [ReleaseReady demo summary](https://one-atlas-i3a3h.atlassian.net/wiki/spaces/ReleaseRea/pages/2555905/ReleaseReady+demo+summary) (docs)\\n\\nFastest path to SHIP (ranked by score recovered):\\n1. Completion (FAIL) — recover 35 pts → projected 65/100. Finish or de-scope the 1 open issue(s), starting with the highest priority.\\n2. Open blockers (FAIL) — recover 30 pts → projected 95/100. Resolve or explicitly de-scope REL-1 before shipping.\\n3. Dev status (UNKNOWN) — recover 5 pts → projected 100/100. Connect Bitbucket/GitHub dev info, or accept SHIP WITH RISKS with this gate UNKNOWN.\\n\\nData coverage: 75% of signals present — missing: dev status (no linked PRs/builds).\\n\\nData-integrity audit (source reads behind this verdict):\\n- Jira fixVersion scope search: HTTP 200 — 1 issue(s)\\n- Dev status (PRs/builds): no linked data — sampled 1/1 issue(s), 0 with dev data\\n- Jira incident search: HTTP 200 — 0 open incident(s)\\n- Confluence docs search: HTTP 200 — 2 page(s)\"}"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "release": "v2.4.0",
+          "receiptId": "RR-3999e6c7",
+          "minimumPath": {
+            "toLeaveDoNotShip": [
+              "blockers",
+              "completion"
+            ],
+            "projectedAfterVetoes": 95,
+            "toShip": [
+              "blockers",
+              "completion",
+              "dev"
+            ],
+            "projectedAfterAll": 100
+          },
+          "scenarios": [
+            {
+              "label": "Now",
+              "verdict": "DO NOT SHIP",
+              "score": 30
+            },
+            {
+              "label": "Fix veto gate(s): blockers + completion",
+              "verdict": "SHIP WITH RISKS",
+              "score": 95
+            },
+            {
+              "label": "Fix all 3 non-green gate(s)",
+              "verdict": "SHIP",
+              "score": 100
+            }
+          ],
+          "decision": {
+            "headline": "Do not ship — veto gate(s): open blockers + completion.",
+            "why": "Completion (FAIL, -35 pts): 1/1 issues still open (100%, limit 20%).",
+            "nextAction": "Finish or de-scope the 1 open issue(s), starting with the highest priority.",
+            "confidence": "Medium"
+          },
+          "sources": [
+            {
+              "label": "REL-1 — Payment gateway timeout blocks v2.4.0 checkout",
+              "url": "https://api.atlassian.com/browse/REL-1",
+              "gate": "blockers"
+            },
+            {
+              "label": "Release notes — v2.4.0 (draft)",
+              "url": "https://one-atlas-i3a3h.atlassian.net/wiki/spaces/ReleaseRea/pages/2490707/Release+notes+v2.4.0+draft",
+              "gate": "docs"
+            },
+            {
+              "label": "ReleaseReady demo summary",
+              "url": "https://one-atlas-i3a3h.atlassian.net/wiki/spaces/ReleaseRea/pages/2555905/ReleaseReady+demo+summary",
+              "gate": "docs"
+            }
+          ],
+          "audit": [
+            {
+              "source": "Jira fixVersion scope search",
+              "status": "HTTP 200",
+              "detail": "1 issue(s)"
+            },
+            {
+              "source": "Dev status (PRs/builds)",
+              "status": "no linked data",
+              "detail": "sampled 1/1 issue(s), 0 with dev data"
+            },
+            {
+              "source": "Jira incident search",
+              "status": "HTTP 200",
+              "detail": "0 open incident(s)"
+            },
+            {
+              "source": "Confluence docs search",
+              "status": "HTTP 200",
+              "detail": "2 page(s)"
+            }
+          ],
+          "verdict": "DO NOT SHIP",
+          "score": 30,
+          "gates": [
+            {
+              "id": "scope",
+              "title": "Release scope",
+              "status": "PASS",
+              "evidence": "1 issue(s) in scope, 0 done.",
+              "deduction": 0,
+              "action": null
+            },
+            {
+              "id": "blockers",
+              "title": "Open blockers",
+              "status": "FAIL",
+              "evidence": "Open blockers: REL-1 (Highest).",
+              "deduction": 30,
+              "action": "Resolve or explicitly de-scope REL-1 before shipping."
+            },
+            {
+              "id": "completion",
+              "title": "Completion",
+              "status": "FAIL",
+              "evidence": "1/1 issues still open (100%, limit 20%).",
+              "deduction": 35,
+              "action": "Finish or de-scope the 1 open issue(s), starting with the highest priority."
+            },
+            {
+              "id": "hygiene",
+              "title": "Ownership & dates",
+              "status": "PASS",
+              "evidence": "Every open issue has an owner and is not overdue.",
+              "deduction": 0,
+              "action": null
+            },
+            {
+              "id": "dev",
+              "title": "Dev status",
+              "status": "UNKNOWN",
+              "evidence": "No linked dev data (PRs/builds) found — connect Bitbucket/GitHub to enable this gate.",
+              "deduction": 5,
+              "action": "Connect Bitbucket/GitHub dev info, or accept SHIP WITH RISKS with this gate UNKNOWN."
+            },
+            {
+              "id": "incidents",
+              "title": "Incidents",
+              "status": "PASS",
+              "evidence": "No open incidents in this project (same-project check only, not org-wide clearance).",
+              "deduction": 0,
+              "action": null
+            },
+            {
+              "id": "docs",
+              "title": "Release docs",
+              "status": "PASS",
+              "evidence": "2 doc(s) updated within 14 days. Found: release notes.",
+              "deduction": 0,
+              "action": null
+            }
+          ],
+          "fixPlan": [
+            {
+              "gate": "completion",
+              "title": "Completion",
+              "status": "FAIL",
+              "pointsRecoverable": 35,
+              "projectedScoreAfter": 65,
+              "detail": "1/1 issues still open (100%, limit 20%).",
+              "action": "Finish or de-scope the 1 open issue(s), starting with the highest priority."
+            },
+            {
+              "gate": "blockers",
+              "title": "Open blockers",
+              "status": "FAIL",
+              "pointsRecoverable": 30,
+              "projectedScoreAfter": 95,
+              "detail": "Open blockers: REL-1 (Highest).",
+              "action": "Resolve or explicitly de-scope REL-1 before shipping."
+            },
+            {
+              "gate": "dev",
+              "title": "Dev status",
+              "status": "UNKNOWN",
+              "pointsRecoverable": 5,
+              "projectedScoreAfter": 100,
+              "detail": "No linked dev data (PRs/builds) found — connect Bitbucket/GitHub to enable this gate.",
+              "action": "Connect Bitbucket/GitHub dev info, or accept SHIP WITH RISKS with this gate UNKNOWN."
+            }
+          ],
+          "dataCoverage": {
+            "percent": 75,
+            "missing": [
+              "dev status (no linked PRs/builds)"
+            ]
+          },
+          "checklist": [
+            {
+              "gate": "blockers",
+              "title": "Fix gate: Open blockers",
+              "detail": "Open blockers: REL-1 (Highest).",
+              "action": "Resolve or explicitly de-scope REL-1 before shipping.",
+              "pointsRecoverable": 30
+            },
+            {
+              "gate": "completion",
+              "title": "Fix gate: Completion",
+              "detail": "1/1 issues still open (100%, limit 20%).",
+              "action": "Finish or de-scope the 1 open issue(s), starting with the highest priority.",
+              "pointsRecoverable": 35
+            },
+            {
+              "gate": "dev",
+              "title": "Fix gate: Dev status",
+              "detail": "No linked dev data (PRs/builds) found — connect Bitbucket/GitHub to enable this gate.",
+              "action": "Connect Bitbucket/GitHub dev info, or accept SHIP WITH RISKS with this gate UNKNOWN.",
+              "pointsRecoverable": 5
+            }
+          ],
+          "markdown": "## 🔴 ReleaseReady verdict — v2.4.0: **DO NOT SHIP** (gate score 30/100, not a probability)\n\nFirst screen: 2 veto gate(s) · 1 UNKNOWN (missing evidence) · confidence Medium · next: Finish or de-scope the 1 open issue(s), starting with the highest priority.\n\n**Decision:** Do not ship — veto gate(s): open blockers + completion.\n**Why:** Completion (FAIL, -35 pts): 1/1 issues still open (100%, limit 20%).\n**Next action:** Finish or de-scope the 1 open issue(s), starting with the highest priority.\n\nScore ███░░░░░░░ 30/100 · ⛔ 2 FAIL · ❔ 1 UNKNOWN · ✅ 4 PASS · confidence Medium · evidence receipt RR-3999e6c7 (same evidence, same receipt)\n\n| Gate | Status | Points lost | Evidence |\n|---|---|---|---|\n| Release scope (scope) | ✅ PASS | 0 | 1 issue(s) in scope, 0 done. |\n| Open blockers (blockers) | ⛔ FAIL | -30 | Open blockers: REL-1 (Highest). |\n| Completion (completion) | ⛔ FAIL | -35 | 1/1 issues still open (100%, limit 20%). |\n| Ownership & dates (hygiene) | ✅ PASS | 0 | Every open issue has an owner and is not overdue. |\n| Dev status (dev) | ❔ UNKNOWN | -5 | No linked dev data (PRs/builds) found — connect Bitbucket/GitHub to enable this gate. |\n| Incidents (incidents) | ✅ PASS | 0 | No open incidents in this project (same-project check only, not org-wide clearance). |\n| Release docs (docs) | ✅ PASS | 0 | 2 doc(s) updated within 14 days. Found: release notes. |\n\n**Scenario ladder:** Now → DO NOT SHIP 30/100 · Fix veto gate(s): blockers + completion → SHIP WITH RISKS 95/100 · Fix all 3 non-green gate(s) → SHIP 100/100.\n\nMinimum path out of DO NOT SHIP: fix blockers + completion (the veto gate(s)) → projected 95/100; SHIP needs all 3 non-green gate(s) → 100/100.\n\nDirect actions — evidence sources:\n- [REL-1 — Payment gateway timeout blocks v2.4.0 checkout](https://api.atlassian.com/browse/REL-1) (blockers)\n- [Release notes — v2.4.0 (draft)](https://one-atlas-i3a3h.atlassian.net/wiki/spaces/ReleaseRea/pages/2490707/Release+notes+v2.4.0+draft) (docs)\n- [ReleaseReady demo summary](https://one-atlas-i3a3h.atlassian.net/wiki/spaces/ReleaseRea/pages/2555905/ReleaseReady+demo+summary) (docs)\n\nFastest path to SHIP (ranked by score recovered):\n1. Completion (FAIL) — recover 35 pts → projected 65/100. Finish or de-scope the 1 open issue(s), starting with the highest priority.\n2. Open blockers (FAIL) — recover 30 pts → projected 95/100. Resolve or explicitly de-scope REL-1 before shipping.\n3. Dev status (UNKNOWN) — recover 5 pts → projected 100/100. Connect Bitbucket/GitHub dev info, or accept SHIP WITH RISKS with this gate UNKNOWN.\n\nData coverage: 75% of signals present — missing: dev status (no linked PRs/builds).\n\nData-integrity audit (source reads behind this verdict):\n- Jira fixVersion scope search: HTTP 200 — 1 issue(s)\n- Dev status (PRs/builds): no linked data — sampled 1/1 issue(s), 0 with dev data\n- Jira incident search: HTTP 200 — 0 open incident(s)\n- Confluence docs search: HTTP 200 — 2 page(s)"
+        }
+      }
+    }
+  }
+}

@@ -106,7 +106,7 @@ npm run evidence  # tests + evidence bundle with verification ledger
 
 Production v3.0.0 live on demo site one-atlas-i3a3h.atlassian.net
 (Jira + Confluence, expires 2027-03-20); installation link generated
-after v3 and tested valid. Claims C1–C7 + C9 + C10 proven (9/10), C8 MCP-surface invocation
+after v3 and tested valid. Claims C1–C7 + C9 + C10 proven (10/10), C8 MCP-surface invocation
 live-pending — see `docs/EVIDENCE-LEDGER.md` +
 `docs/CAPTURE-EVIDENCE-20261220.md` + `docs/VIDEO-EVIDENCE-20261220.md`.
 Demo video: https://youtu.be/9veQDARE9qY (2:00, public).

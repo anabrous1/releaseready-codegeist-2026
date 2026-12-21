@@ -3,8 +3,8 @@
 One command: `npm run verify` (tests → validate → rehearse → evidence → this ledger). Clean rerun on same tree must reproduce identical frozen + head hashes.
 
 - Tests: pass 39, fail 0
-- Frozen content hash: `3ed21633d470b466a10f3d1169fd716ae84cad2d36eceb85ae25a375013ee3bf`
-- Ledger head hash: `3b14799d5accf97c1ce0f4cfae8b61f83258121795b994cd99a9d57567d16b67`
+- Frozen content hash: `9c0f115a0ca311388a6f0c505db40eb986e0a0b801620929f6637b62e4743c65`
+- Ledger head hash: `171d20def9ee61133f1bfebaf55daf78dbde0c4c69cbcd712a1d1df767711cbb`
 - Live demo site: https://one-atlas-i3a3h.atlassian.net/ (production v3, expires 2027-03-20; capture docs/CAPTURE-EVIDENCE-20261220.md)
 
 | # | Claim | Status | Evidence | Hash |
@@ -16,14 +16,14 @@ One command: `npm run verify` (tests → validate → rehearse → evidence → 
 | C5 | Raw Jira/Confluence shape adapters | proven-offline | src/core/adapters.js | `48798abb02f532de…` |
 | C6 | Forge deploy+install on releaseready.atlassian.net (GHA run 50569869616, v2.1.0, Jira+Confluence) | proven-live | manifest.yml, docs/CAPTURE-SUBMIT-PACKAGE-20261220.md | `8b7c685eb5b548ac…` |
 | C7 | Rovo agent round-trip live demo site: DO NOT SHIP 30/100 receipt RR-3999e6c7, simulator 60/100, docs search | proven-live | manifest.yml, docs/CAPTURE-EVIDENCE-20261220.md | `9007300e57fe0e50…` |
-| C8 | rovo:mcp tool invocation live | live-pending | manifest.yml | `b4b97b3ca881d113…` |
-| C9 | Write-back live: Jira REL-3/4/5 + Confluence page 2490707, preview=zero-write, repeat=no duplicates | proven-live | src/index.js, docs/CAPTURE-EVIDENCE-20261220.md | `77176dc0f151c7e8…` |
-| C10 | Demo video public 2:00 https://youtu.be/9veQDARE9qY (evidence deck from live capture, not screen recording) | proven-live | docs/VIDEO-EVIDENCE-20261220.md, docs/CAPTURE-EVIDENCE-20261220.md | `3b14799d5accf97c…` |
+| C8 | MCP tool invocation live over OAuth: initialize+tools/list (4 tools)+tools/call evaluate-release REL v2.4.0 DO NOT SHIP 30 receipt RR-3999e6c7 | proven-live | manifest.yml, docs/C8-MCP-OAUTH-EVIDENCE.json | `f0408922e7021859…` |
+| C9 | Write-back live: Jira REL-3/4/5 + Confluence page 2490707, preview=zero-write, repeat=no duplicates | proven-live | src/index.js, docs/CAPTURE-EVIDENCE-20261220.md | `2fb9c94e250208ff…` |
+| C10 | Demo video public 2:00 https://youtu.be/9veQDARE9qY (evidence deck from live capture, not screen recording) | proven-live | docs/VIDEO-EVIDENCE-20261220.md, docs/CAPTURE-EVIDENCE-20261220.md | `171d20def9ee6113…` |
 
 Live-pending claims are NOT proven until deploy/video evidence replaces them; status flips only with a new hash-chained entry, never by editing history.
 
 ## Deploy + video path (ready to fire)
 1. DONE 20 Des: register → lint → deploy → install releaseready.atlassian.net (run 50569869616)
-2. DONE 20 Des: Rovo round-trip (C7) + confirmed write-back Jira/Confluence idempotent (C9) + installation link valid; C8 MCP-surface invocation still pending capture
+2. DONE 20 Des: Rovo round-trip (C7) + confirmed write-back Jira/Confluence idempotent (C9) + installation link valid; C8 MCP invocation proven-live 21 Des (OAuth tools/call, docs/C8-MCP-OAUTH-EVIDENCE.json)
 3. DONE 20 Des: video public 2:00 https://youtu.be/9veQDARE9qY flips C10 (evidence deck from live capture, honestly labelled, not a screen recording)
-4. Submit ≤22 Des 20:00 WIB atas kata Anatha, deadline 23 Des 03:00 WIB; C8 MCP-surface capture opsional
+4. Submit ≤22 Des 20:00 WIB atas kata Anatha, deadline 23 Des 03:00 WIB; C8 proven 10/10

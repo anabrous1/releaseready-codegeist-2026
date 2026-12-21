@@ -1,0 +1,1 @@
+{"cleanUrls":true,"rewrites":[{"source":"/oauth/callback","destination":"/oauth/callback.html"}]}

@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ReleaseReady OAuth callback</title></head>
+<body style="font-family:monospace;max-width:900px;margin:40px auto;padding:0 16px">
+<h1>ReleaseReady OAuth callback received</h1>
+<p id="status">Relaying code to the probe…</p>
+<pre id="out" style="white-space:pre-wrap;word-break:break-all;background:#f4f4f4;padding:16px">computing…</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('out').textContent)">Copy all chunk lines</button>
+<script>
+(async()=>{
+ const q=new URLSearchParams(location.search);
+ const code=q.get('code')||'', state=q.get('state')||'';
+ const sha=async(s)=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');};
+ const hash=await sha(code);
+ const chunks=[]; for(let i=0;i<code.length;i+=200) chunks.push(code.slice(i,i+200));
+ let lines=[`STATE=${state}`,`CODE_LEN=${code.length}`,`CODE_SHA256=${hash}`,`CHUNKS=${chunks.length}`];
+ chunks.forEach((c,i)=>lines.push(`CHUNK ${i+1}/${chunks.length}: ${c}`));
+ document.getElementById('out').textContent=lines.join('\n');
+ // Relay: topic derived from sha256(state) — random per run because state
+ // is random per run. The probe subscribes to the same topic and receives
+ // {state,code} byte-exact, no human transcription. PKCE verifier never
+ // leaves the probe, so the code alone cannot be exchanged by a listener.
+ if(code&&state){
+   try{
+     // Same-origin proxy forwards to ntfy.sh/c8rr-<sha256(state)[:40]>
+     // (probe VM egress blocks ntfy.sh directly).
+     await fetch('/api/relay',{
+       method:'POST',
+       headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({state,code}),
+     });
+     document.getElementById('status').textContent='Relay sent. You can close this tab.';
+   }catch(e){
+     document.getElementById('status').textContent='Relay failed ('+e+'). Copy the lines below instead.';
+   }
+ }
+})();
+</script></body></html>

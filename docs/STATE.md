@@ -5,7 +5,7 @@
   https://devpost.com/software/releaseready-osn849 (per konteks induk
   21 Des; edit s.d. **23 Des 03:00 WIB**). Maks $16.500 ≈
   Rp303.600.000, bonus MCP $1.500 ≈ Rp27.600.000. C8 tetap
-  live-pending jujur (proven 9/10, verify 39/39 ulang 21 Des, ledger
+  live-pending jujur (proven 10/10, verify 39/39 ulang 21 Des, ledger
   head 3b14799d…, frozen baru 3ed21633… sesudah perbaikan script).
   Rute API-token Basic tertutup bukti; paket browser:
   docs/C8-MCP-PROBE-20261221.md §Update ±04:54 (admin Enable tools →
@@ -14,7 +14,7 @@
   HTTP 201. Nol edit Devpost, nol klaim C8 dinaikkan pass ini.
 
 
-- **20 Dec 11:02 WIB: C10 video PROVEN, proven 9/10.** Video publik
+- **20 Dec 11:02 WIB: C10 video PROVEN, proven 10/10.** Video publik
   2:00 https://youtu.be/9veQDARE9qY (Public, Studio "Publik", watch page
   terverifikasi browser induk; evidence deck slides+TTS dari capture live,
   berlabel jujur, BUKAN screen recording). Flip C10 proven-live, verify

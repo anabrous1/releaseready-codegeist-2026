@@ -5,8 +5,8 @@
     "pass": 39,
     "fail": 0
   },
-  "frozenContentHash": "3ed21633d470b466a10f3d1169fd716ae84cad2d36eceb85ae25a375013ee3bf",
-  "headHash": "3b14799d5accf97c1ce0f4cfae8b61f83258121795b994cd99a9d57567d16b67",
+  "frozenContentHash": "9c0f115a0ca311388a6f0c505db40eb986e0a0b801620929f6637b62e4743c65",
+  "headHash": "171d20def9ee61133f1bfebaf55daf78dbde0c4c69cbcd712a1d1df767711cbb",
   "claims": [
     {
       "id": "C1",
@@ -91,14 +91,15 @@
     },
     {
       "id": "C8",
-      "text": "rovo:mcp tool invocation live",
-      "status": "live-pending",
+      "text": "MCP tool invocation live over OAuth: initialize+tools/list (4 tools)+tools/call evaluate-release REL v2.4.0 DO NOT SHIP 30 receipt RR-3999e6c7",
+      "status": "proven-live",
       "evidence": [
-        "manifest.yml"
+        "manifest.yml",
+        "docs/C8-MCP-OAUTH-EVIDENCE.json"
       ],
-      "evidenceHash": "9f626b47e8a85c7976d4d0e14cc197d022d78a41b5ce4b21a38186a995da61b6",
+      "evidenceHash": "fd47e06d49de8aa3af434d17c5eb0b5ab488e1a7b9b11c1c7244cb8d9e39481d",
       "prevHash": "9007300e57fe0e503db5c0a7f0be9f0924b84fa105bf7d3c6fa47848df12c6dd",
-      "hash": "b4b97b3ca881d113bd18136f41e25725bb6c1a038f649f3fc3915b68bbbf7c62"
+      "hash": "f0408922e702185912e5e9137f5a384f611a645f58b54d06a0d0b5edb81c553d"
     },
     {
       "id": "C9",
@@ -109,8 +110,8 @@
         "docs/CAPTURE-EVIDENCE-20261220.md"
       ],
       "evidenceHash": "56403abece216dda6ea64f9701a14865e10bce182503bea83df5f19b439fc413",
-      "prevHash": "b4b97b3ca881d113bd18136f41e25725bb6c1a038f649f3fc3915b68bbbf7c62",
-      "hash": "77176dc0f151c7e846b4fdfb2ad2537d612876aeb3d45f00076ffd99a675b074"
+      "prevHash": "f0408922e702185912e5e9137f5a384f611a645f58b54d06a0d0b5edb81c553d",
+      "hash": "2fb9c94e250208ffcf7d602bb9318239e58010fb3577b8a5430d033ed4a3de59"
     },
     {
       "id": "C10",
@@ -121,8 +122,8 @@
         "docs/CAPTURE-EVIDENCE-20261220.md"
       ],
       "evidenceHash": "e73a5212c4773cf0f769d78267665969ff0c0e0b737e21d57f54d34686317618",
-      "prevHash": "77176dc0f151c7e846b4fdfb2ad2537d612876aeb3d45f00076ffd99a675b074",
-      "hash": "3b14799d5accf97c1ce0f4cfae8b61f83258121795b994cd99a9d57567d16b67"
+      "prevHash": "2fb9c94e250208ffcf7d602bb9318239e58010fb3577b8a5430d033ed4a3de59",
+      "hash": "171d20def9ee61133f1bfebaf55daf78dbde0c4c69cbcd712a1d1df767711cbb"
     }
   ]
 }
